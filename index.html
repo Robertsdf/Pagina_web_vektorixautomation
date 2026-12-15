@@ -3,877 +3,600 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Vektorix Automation: Soluciones de automatización industrial para reducir costos y aumentar producción.">
-<title>Vektorix Automation | Automatización Industrial</title>
+<title>Vektorix Automation | Ingeniería mecatrónica y automatización industrial</title>
+<meta name="description" content="Vektorix Automation: ingeniería mecatrónica para plantas industriales en República Dominicana. Piezas, máquinas, PLC y automatización con un solo proveedor.">
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: 'Segoe UI', sans-serif;
+:root {
+    --navy: #012b4d;
+    --deep: #001a30;
+    --blue: #0a7cff;
+    --blue-dark: #0063d1;
+    --ink: #0f1b2a;
+    --muted: #5a6878;
+    --line: #dfe5ec;
+    --soft: #f3f6f9;
+    --head: 'Barlow', 'Segoe UI', sans-serif;
+    --body: 'Inter', 'Segoe UI', sans-serif;
 }
-body {
-    background: #fff;
-    color: #111;
-    line-height: 1.6;
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+body { font: 16px/1.6 var(--body); color: var(--ink); background: #fff; overflow-x: clip; }
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+h1, h2, h3, h4 { font-family: var(--head); line-height: 1.1; letter-spacing: -0.01em; }
+.wrap { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
+.btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 15px 28px; border-radius: 4px; font-weight: 600; font-size: 16px;
+    border: 2px solid transparent; transition: background .2s, color .2s, border-color .2s, transform .2s;
+    cursor: pointer; font-family: var(--body);
 }
-/* NAVBAR */
-.navbar {
-    position: fixed;
-    width: 100%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 25px 60px;
-    background: #fff;
-    box-shadow: 0 2px 15px rgba(0,0,0,0.08);
-    transition: all 0.3s ease;
-    z-index: 1000;
-}
-.navbar.small {
-    padding: 12px 60px;
-    box-shadow: 0 2px 15px rgba(0,0,0,0.1);
-}
-.navbar-left {
-    display: flex;
-    align-items: center;
-}
-.logo {
-    font-size: 24px;
-    font-weight: bold;
-    display: flex;
-    align-items: center;
-}
-.logo-img {
-    height: 50px;
-    width: auto;
-    display: block;
-}
-.navbar-right {
-    display: flex;
-    align-items: center;
-    gap: 25px;
-}
-.nav-links {
-    display: flex;
-    gap: 25px;
-}
-.nav-links a {
-    text-decoration: none;
-    color: #111;
-    cursor: pointer;
-    font-weight: 500;
-    transition: color 0.3s;
-}
-.nav-links a:hover {
-    color: #007BFF;
-}
-.social {
-    display: flex;
-    gap: 15px;
-    align-items: center;
-}
-.social a {
-    color: #111;
-    font-size: 18px;
-    transition: color 0.3s;
-}
-.social a:hover {
-    color: #007BFF;
-}
+.btn-primary { background: var(--blue); color: #fff; }
+.btn-primary:hover { background: var(--blue-dark); transform: translateY(-1px); }
+.btn-ghost { border-color: rgba(255,255,255,.5); color: #fff; }
+.btn-ghost:hover { border-color: #fff; background: rgba(255,255,255,.08); }
+.btn-outline { border-color: var(--navy); color: var(--navy); }
+.btn-outline:hover { background: var(--navy); color: #fff; }
+.kicker { display: inline-block; color: var(--blue); font-weight: 600; font-size: 15px; margin-bottom: 14px; }
+.section { padding: 100px 0; }
+.section-head { max-width: 720px; margin-bottom: 56px; }
+.section-head h2 { font-size: clamp(32px, 4vw, 46px); margin-bottom: 16px; color: var(--navy); }
+.section-head p { color: var(--muted); font-size: 18px; }
+
+/* TOP BAR */
+.topbar { background: var(--deep); color: rgba(255,255,255,.75); font-size: 13.5px; }
+.topbar .wrap { display: flex; justify-content: space-between; align-items: center; height: 40px; gap: 20px; }
+.topbar-info { display: flex; gap: 26px; }
+.topbar-info span, .topbar-info a { display: inline-flex; align-items: center; gap: 8px; }
+.topbar-info a:hover, .topbar .social a:hover { color: #fff; }
+.social { display: flex; gap: 18px; align-items: center; }
+.social a { font-size: 15px; transition: color .2s; }
+
+/* HEADER */
+.header { position: sticky; top: 0; z-index: 100; background: #fff; border-bottom: 1px solid var(--line); transition: box-shadow .2s; }
+.header.scrolled { box-shadow: 0 6px 24px rgba(1,43,77,.08); }
+.header .wrap { display: flex; align-items: center; justify-content: space-between; height: 80px; }
+.brand img { height: 54px; width: auto; }
+.nav { display: flex; align-items: center; gap: 36px; }
+.nav a.link { font-weight: 500; font-size: 15.5px; color: var(--ink); position: relative; padding: 6px 0; }
+.nav a.link::after { content: ''; position: absolute; left: 0; bottom: -2px; height: 2px; width: 0; background: var(--blue); transition: width .2s; }
+.nav a.link:hover::after { width: 100%; }
+.nav .btn { padding: 11px 22px; font-size: 15px; }
+.menu-toggle { display: none; background: none; border: 0; font-size: 24px; color: var(--navy); cursor: pointer; width: 44px; height: 44px; }
+
 /* HERO */
 .hero {
-    height: 100vh;
-    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('Imagen_principal.png') center/cover;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    color: white;
-    padding: 20px;
+    position: relative; color: #fff; background: var(--deep);
+    min-height: min(86vh, 760px); display: flex; align-items: center; overflow: hidden;
 }
-.hero h1 {
-    font-size: clamp(40px, 5vw, 60px);
-    max-width: 900px;
-    margin-bottom: 20px;
+.hero-bg {
+    position: absolute; inset: 0;
+    background: url('img/robotica.jpg') center right / cover no-repeat;
 }
-.hero p {
-    font-size: clamp(18px, 3vw, 22px);
-    margin-bottom: 30px;
+.hero::before {
+    content: ''; position: absolute; inset: 0; z-index: 1;
+    background: linear-gradient(90deg, rgba(0,26,48,.97) 0%, rgba(0,26,48,.88) 42%, rgba(0,26,48,.35) 100%);
 }
-.hero button {
-    padding: 18px 40px;
-    font-size: 18px;
-    background: #007BFF;
-    color: white;
-    border: none;
-    border-radius: 10px;
-    cursor: pointer;
-    box-shadow: 0 5px 15px rgba(0,123,255,0.4);
-    transition: all 0.3s;
+.hero .wrap { width: 100%; position: relative; z-index: 2; padding-top: 80px; padding-bottom: 80px; }
+.hero-content { max-width: 680px; }
+.hero .kicker { color: #7fb8ff; }
+.hero h1 { font-size: clamp(40px, 6vw, 70px); font-weight: 700; margin-bottom: 24px; line-height: 1.02; }
+.hero p { font-size: clamp(17px, 2vw, 20px); color: rgba(255,255,255,.85); margin-bottom: 40px; max-width: 600px; }
+.hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+
+/* CAPABILITY STRIP */
+.strip { background: var(--navy); color: #fff; }
+.strip .wrap { display: grid; grid-template-columns: repeat(4, 1fr); }
+.strip-item { display: flex; align-items: center; gap: 14px; padding: 26px 22px; border-left: 1px solid rgba(255,255,255,.12); }
+.strip-item:last-child { border-right: 1px solid rgba(255,255,255,.12); }
+.strip-item i { font-size: 22px; color: #7fb8ff; width: 26px; text-align: center; }
+.strip-item strong { display: block; font-family: var(--head); font-size: 18px; font-weight: 600; }
+.strip-item span { font-size: 13.5px; color: rgba(255,255,255,.65); }
+
+/* SOLUTIONS */
+.solutions { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+.card { background: #fff; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; display: flex; flex-direction: column; transition: transform .25s, box-shadow .25s, border-color .25s; }
+.card:hover { transform: translateY(-6px); box-shadow: 0 18px 40px rgba(1,43,77,.12); border-color: transparent; }
+.card-media { aspect-ratio: 4 / 3; background-size: cover; background-position: center; position: relative; }
+.card-media.plc {
+    background:
+        radial-gradient(circle at 70% 30%, rgba(10,124,255,.35), transparent 55%),
+        repeating-linear-gradient(0deg, rgba(255,255,255,.05) 0 1px, transparent 1px 28px),
+        repeating-linear-gradient(90deg, rgba(255,255,255,.05) 0 1px, transparent 1px 28px),
+        var(--navy);
+    display: flex; align-items: center; justify-content: center;
 }
-.hero button:hover {
-    background: #0056b3;
-    transform: translateY(-2px);
-}
-/* SECTIONS */
-.section {
-    display: none;
-    padding-top: 100px;
-}
-.active {
-    display: block;
-}
-/* ANIMATIONS */
-.fade {
-    opacity: 0;
-    transform: translateY(30px);
-    transition: all 1s ease-out;
-}
-.fade.show {
-    opacity: 1;
-    transform: translateY(0);
-}
+.card-media.plc > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.card-icon { position: absolute; left: 20px; bottom: -22px; width: 48px; height: 48px; border-radius: 4px; background: var(--blue); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 20px; box-shadow: 0 8px 18px rgba(10,124,255,.35); }
+.card-body { padding: 38px 22px 24px; display: flex; flex-direction: column; flex: 1; }
+.card-body h3 { font-size: 22px; color: var(--navy); margin-bottom: 10px; }
+.card-body p { color: var(--muted); font-size: 15px; flex: 1; margin-bottom: 18px; }
+.card-link { color: var(--blue); font-weight: 600; font-size: 15px; display: inline-flex; align-items: center; gap: 8px; }
+.card-link i { transition: transform .2s; }
+.card:hover .card-link i { transform: translateX(4px); }
+
 /* WHY */
-.why {
-    padding: 60px;
-    text-align: center;
-    background: #f8f8f8;
-}
-.why h2 {
-    margin-bottom: 20px;
-    font-size: 2.5em;
-}
-/* PORTFOLIO */
-.portfolio {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 20px;
-    padding: 60px;
-}
-.project {
-    height: 250px;
-    background-size: cover;
-    border-radius: 10px;
-    transition: transform 0.3s;
-}
-.project:hover {
-    transform: scale(1.05);
-}
-/* CTA - UNIFIED SECTION */
-.cta {
-    background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 100%);
-    color: white;
-    padding: 100px 60px;
-    text-align: center;
-    position: relative;
-    overflow: hidden;
-}
-.cta::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: radial-gradient(circle at top right, rgba(255,255,255,0.1), transparent);
-    pointer-events: none;
-}
-.cta h2 {
-    font-size: clamp(2em, 5vw, 2.8em);
-    margin-bottom: 15px;
-    font-weight: 700;
-    position: relative;
-    z-index: 1;
-    letter-spacing: -0.5px;
-}
-.cta-subtitle {
-    font-size: clamp(1em, 3vw, 1.2em);
-    margin-bottom: 15px;
-    position: relative;
-    z-index: 1;
-    font-weight: 300;
-    opacity: 0.95;
-}
-.cta-description {
-    font-size: 1.05em;
-    margin-bottom: 50px;
-    position: relative;
-    z-index: 1;
-    max-width: 700px;
-    margin-left: auto;
-    margin-right: auto;
-    font-weight: 300;
-    opacity: 0.9;
-}
-/* CONTACT OPTIONS IN CTA */
-.contact-options {
-    display: flex;
-    gap: 30px;
-    justify-content: center;
-    padding: 0;
-    flex-wrap: wrap;
-    position: relative;
-    z-index: 1;
-    margin-bottom: 50px;
-}
-.contact-card {
-    width: 280px;
-    padding: 35px 25px;
-    border-radius: 18px;
-    background: rgba(255,255,255,0.1);
-    text-align: center;
-    transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-    border: 2px solid rgba(255,255,255,0.2);
-    backdrop-filter: blur(12px);
-    box-shadow: 0 8px 32px rgba(0,0,0,0.1);
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    min-height: 250px;
-}
-.contact-card:hover {
-    transform: translateY(-15px);
-    background: rgba(255,255,255,0.18);
-    border-color: rgba(255,255,255,0.35);
-    box-shadow: 0 20px 50px rgba(0,0,0,0.2);
-}
-.contact-card i {
-    font-size: 50px;
-    margin-bottom: 15px;
-    color: white;
-    transition: all 0.3s;
-}
-.contact-card:hover i {
-    transform: scale(1.15);
-}
-.contact-card h3 {
-    color: white;
-    margin-bottom: 8px;
-    font-size: 1.4em;
-    font-weight: 600;
-}
-.contact-card p {
-    color: rgba(255,255,255,0.9);
-    margin-bottom: 20px;
-    font-size: 0.95em;
-}
-.contact-card button, .contact-card a button {
-    padding: 12px 28px;
-    background: white;
-    color: #0f172a;
-    border: none;
-    border-radius: 8px;
-    cursor: pointer;
-    transition: all 0.3s;
-    font-weight: 600;
-    font-size: 0.95em;
-}
-.contact-card button:hover, .contact-card a button:hover {
-    background: #f0f0f0;
-    transform: translateY(-2px);
-    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
-}
-/* FORM (inside CTA) */
-.contact-form {
-    padding: 50px;
-    max-width: 550px;
-    margin: auto;
-    background: rgba(255,255,255,0.95);
-    border-radius: 18px;
-    box-shadow: 0 20px 60px rgba(0,0,0,0.2);
-    transition: all 0.3s;
-    position: relative;
-    z-index: 1;
-}
-.contact-form:hover {
-    box-shadow: 0 25px 70px rgba(0,0,0,0.25);
-}
-.contact-form h2 {
-    text-align: center;
-    margin-bottom: 30px;
-    color: #111;
-    font-size: 1.8em;
-    font-weight: 700;
-}
-.form-group {
-    position: relative;
-    margin-bottom: 22px;
-}
-.form-group i {
-    position: absolute;
-    left: 15px;
-    top: 50%;
-    transform: translateY(-50%);
-    color: #0f172a;
-    font-size: 18px;
-}
-.contact-form input, .contact-form textarea {
-    width: 100%;
-    padding: 15px 15px 15px 45px;
-    border: 2px solid #e0e0e0;
-    border-radius: 10px;
-    font-size: 16px;
-    background: #fff;
-    transition: all 0.3s;
-}
-.contact-form input:focus, .contact-form textarea:focus {
-    border-color: #0f172a;
-    box-shadow: 0 0 12px rgba(15, 23, 42, 0.15);
-    outline: none;
-}
-.contact-form textarea {
-    resize: vertical;
-    min-height: 120px;
-}
-.contact-form button {
-    width: 100%;
-    padding: 15px;
-    background: linear-gradient(135deg, #0f172a, #1e3a5f);
-    color: white;
-    border: none;
-    border-radius: 10px;
-    cursor: pointer;
-    font-size: 16px;
-    font-weight: 600;
-    transition: all 0.3s;
-}
-.contact-form button:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 25px rgba(15, 23, 42, 0.3);
-}
-/* SERVICES */
-.services-banner {
-    height: 300px;
-    background: url('Banner_servicios.png') center/cover;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: white;
-    font-size: 40px;
-    font-weight: bold;
-}
-.services-hero {
-    height: 450px;
-    background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('Banner_servicios.png') center/cover;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    color: white;
-    padding: 20px;
-    position: relative;
-}
-.services-hero-content {
-    position: relative;
-    z-index: 2;
-    max-width: 800px;
-}
-.services-hero h1 {
-    font-size: clamp(2.5em, 6vw, 3.5em);
-    margin-bottom: 20px;
-    font-weight: 700;
-    letter-spacing: -0.5px;
-}
-.services-hero p {
-    font-size: clamp(1.1em, 3vw, 1.4em);
-    font-weight: 300;
-    opacity: 0.95;
-}
-.services {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 30px;
-    padding: 60px;
-    max-width: 1400px;
-    margin: 0 auto;
-}
-.service {
-    padding: 30px;
-    border-radius: 15px;
-    background: #f8f8f8;
-    transition: all 0.3s;
-    text-align: center;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-}
-.service:nth-child(5) {
-    grid-column: 1 / -1;
-    max-width: 280px;
-    margin: 0 auto;
-}
-.service:hover {
-    transform: translateY(-10px);
-    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
-}
-.service i {
-    font-size: 40px;
-    margin-bottom: 15px;
-    color: #007BFF;
-}
-.service button {
-    margin-top: 15px;
-    padding: 8px 18px;
-    border: none;
-    background: #111;
-    color: white;
-    border-radius: 5px;
-    cursor: pointer;
-    transition: background 0.3s;
-    font-size: 0.9em;
-    width: auto;
-    align-self: center;
-}
-.service button:hover {
-    background: #333;
-}
+.why { background: var(--soft); }
+.why-grid { display: grid; grid-template-columns: 5fr 7fr; gap: 72px; align-items: start; }
+.why-intro h2 { font-size: clamp(32px, 4vw, 46px); color: var(--navy); margin-bottom: 20px; }
+.why-intro p { color: var(--muted); font-size: 18px; margin-bottom: 32px; }
+.reasons { display: grid; gap: 18px; }
+.reason { display: grid; grid-template-columns: 64px 1fr; gap: 22px; background: #fff; padding: 30px; border-radius: 6px; border-left: 4px solid var(--blue); box-shadow: 0 4px 16px rgba(1,43,77,.05); }
+.reason-icon { width: 64px; height: 64px; border-radius: 50%; background: rgba(10,124,255,.1); color: var(--blue); display: flex; align-items: center; justify-content: center; font-size: 24px; }
+.reason h3 { font-size: 22px; color: var(--navy); margin-bottom: 8px; }
+.reason p { color: var(--muted); }
+
+/* PROCESS */
+.steps { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 24px; counter-reset: step; position: relative; }
+.steps::before { content: ''; position: absolute; top: 27px; left: 28px; right: 28px; height: 2px; background: var(--line); }
+.step { position: relative; }
+.step-dot { width: 56px; height: 56px; border-radius: 50%; background: #fff; border: 2px solid var(--blue); color: var(--blue); display: flex; align-items: center; justify-content: center; font-size: 20px; margin-bottom: 22px; position: relative; z-index: 1; }
+.step h3 { font-size: 21px; color: var(--navy); margin-bottom: 8px; }
+.step p { color: var(--muted); font-size: 15px; }
+
+/* MORE */
+.more { display: grid; grid-template-columns: 1fr; gap: 24px; margin-top: 24px; }
+.feature { position: relative; min-height: 340px; border-radius: 6px; overflow: hidden; color: #fff; display: flex; align-items: flex-end; background-size: cover; background-position: center; }
+.feature.art { background: #06121f; }
+.feature > svg { position: absolute; top: 0; left: 0; width: 100%; height: auto; }
+.feature::before { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(0,26,48,.1) 20%, rgba(0,26,48,.92) 100%); transition: background .3s; }
+.feature:hover::before { background: linear-gradient(180deg, rgba(0,26,48,.25) 0%, rgba(0,26,48,.95) 100%); }
+.feature-body { position: relative; z-index: 2; padding: 32px; }
+.feature h3 { font-size: 28px; margin-bottom: 8px; }
+.feature p { color: rgba(255,255,255,.85); max-width: 460px; }
+
 /* ABOUT */
-.about-banner {
-    height: 500px; /* más alto para que no se corte tanto */
-    background: linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)), url('Baner_sobrenosotros.png') center/cover no-repeat;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    color: white;
-    padding: 20px;
-    position: relative;
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
+.about-img { border-radius: 6px; overflow: hidden; aspect-ratio: 5 / 4; background: url('img/equipo.jpg') center / cover; position: relative; }
+.about-text h2 { font-size: clamp(32px, 4vw, 46px); color: var(--navy); margin-bottom: 20px; }
+.about-text > p { color: var(--muted); font-size: 17px; margin-bottom: 28px; }
+.mv { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 28px; }
+.mv h4 { font-size: 19px; color: var(--navy); margin-bottom: 6px; display: flex; align-items: center; gap: 10px; }
+.mv h4 i { color: var(--blue); font-size: 16px; }
+.mv p { color: var(--muted); font-size: 15px; }
+.values { display: flex; flex-wrap: wrap; gap: 10px; }
+.values span { padding: 8px 16px; border: 1px solid var(--line); border-radius: 100px; font-size: 14px; font-weight: 500; color: var(--navy); background: var(--soft); }
+
+/* CTA BAND */
+.cta-band { background: var(--blue); color: #fff; padding: 64px 0; }
+.cta-band .wrap { display: flex; justify-content: space-between; align-items: center; gap: 32px; flex-wrap: wrap; }
+.cta-band h2 { font-size: clamp(28px, 3.4vw, 40px); max-width: 720px; }
+.cta-band p { color: rgba(255,255,255,.9); margin-top: 10px; font-size: 17px; }
+.cta-band .btn { background: #fff; color: var(--navy); }
+.cta-band .btn:hover { background: var(--deep); color: #fff; }
+
+/* CONTACT */
+.contact { background: var(--deep); color: #fff; }
+.contact .section-head h2 { color: #fff; }
+.contact .section-head p { color: rgba(255,255,255,.7); }
+.contact .kicker { color: #7fb8ff; }
+.contact-grid { display: grid; grid-template-columns: 5fr 7fr; gap: 56px; }
+.channels { display: grid; gap: 16px; align-content: start; }
+.channel { display: flex; gap: 18px; align-items: center; padding: 22px; border: 1px solid rgba(255,255,255,.12); border-radius: 6px; transition: border-color .2s, background .2s; }
+a.channel:hover { border-color: #7fb8ff; background: rgba(255,255,255,.04); }
+.channel i { width: 48px; height: 48px; flex: none; border-radius: 50%; background: rgba(127,184,255,.12); color: #7fb8ff; display: flex; align-items: center; justify-content: center; font-size: 20px; }
+.channel small { display: block; color: rgba(255,255,255,.6); font-size: 13.5px; }
+.channel strong { font-weight: 600; font-size: 16.5px; overflow-wrap: anywhere; }
+.form { background: #fff; color: var(--ink); padding: 40px; border-radius: 6px; }
+.form h3 { font-size: 26px; color: var(--navy); margin-bottom: 24px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.field { margin-bottom: 16px; }
+.field label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px; color: var(--navy); }
+.field input, .field textarea {
+    width: 100%; font: 16px var(--body); padding: 13px 14px; border: 1px solid #c9d3de; border-radius: 4px; background: #fff; color: var(--ink); transition: border-color .2s, box-shadow .2s;
 }
-.about-banner-content {
-    position: relative;
-    z-index: 1;
-    max-width: 820px;
-}
-.about-banner h1 {
-    font-size: clamp(2.5em, 6vw, 3.5em); /* mismo tamaño que services hero */
-    margin-bottom: 20px;
-    font-weight: 700;
-    letter-spacing: -0.5px;
-}
-.about-banner p {
-    font-size: clamp(1.1em, 3vw, 1.4em); /* mismo formato que services hero */
-    font-weight: 300;
-    opacity: 0.95;
-    line-height: 1.4;
-}
-.about-content {
-    padding: 60px;
-    max-width: 900px;
-    margin: auto;
-    text-align: center;
-}
-.about-content h2 {
-    margin-bottom: 20px;
-    font-size: 2.5em;
-    color: #111;
-}
-.about-content p {
-    margin-bottom: 40px;
-    font-size: 1.1em;
-    line-height: 1.6;
-    color: #555;
-}
-.about-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 30px;
-    margin-top: 40px;
-}
-.about-card {
-    padding: 30px;
-    background: #f8f8f8;
-    border-radius: 15px;
-    transition: all 0.3s;
-    text-align: center;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-}
-.about-card:hover {
-    transform: translateY(-10px);
-    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
-}
-.about-card i {
-    font-size: 40px;
-    margin-bottom: 15px;
-    color: #007BFF;
-}
-.about-card h3 {
-    margin-bottom: 15px;
-    font-size: 1.5em;
-    color: #111;
-}
-.about-card p {
-    font-size: 1em;
-    line-height: 1.5;
-    color: #555;
-}
-.about-card ul {
-    list-style: none;
-    padding: 0;
-    text-align: left;
-}
-.about-card li {
-    margin-bottom: 10px;
-    font-size: 0.95em;
-    color: #555;
-}
-.about-card li strong {
-    color: #007BFF;
-}
-.about-card:nth-child(3) {
-    grid-column: 1 / -1;
-    justify-self: center;
-    width: 50%;
-}
-.valor {
-    text-align: center;
-    margin-bottom: 15px;
-}
-.valor h4 {
-    font-weight: bold;
-    color: #007BFF;
-    margin-bottom: 5px;
-    font-size: 1em;
-}
-.valor p {
-    font-size: 0.9em;
-    color: #555;
-    line-height: 1.4;
-}
+.field input:focus, .field textarea:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px rgba(10,124,255,.15); }
+.field textarea { min-height: 130px; resize: vertical; }
+.form .btn { width: 100%; justify-content: center; }
+
 /* FOOTER */
-.footer {
-    background: #111;
-    color: white;
-    padding: 40px;
-    text-align: center;
+.footer { background: #00111f; color: rgba(255,255,255,.65); padding: 72px 0 0; font-size: 15px; }
+.footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1.3fr; gap: 48px; padding-bottom: 56px; }
+.footer-brand img { height: 56px; width: auto; margin-bottom: 20px; }
+.footer-brand p { max-width: 360px; margin-bottom: 22px; }
+.footer h4 { color: #fff; font-size: 17px; margin-bottom: 18px; font-weight: 600; }
+.footer ul { list-style: none; display: grid; gap: 10px; }
+.footer ul a:hover, .footer .social a:hover { color: #fff; }
+.footer .social a { width: 40px; height: 40px; border: 1px solid rgba(255,255,255,.18); border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; }
+.footer-bottom { border-top: 1px solid rgba(255,255,255,.1); padding: 22px 0; font-size: 13.5px; }
+.footer-bottom .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+/* WHATSAPP FLOAT */
+.wa-float { position: fixed; right: 22px; bottom: 22px; z-index: 90; width: 58px; height: 58px; border-radius: 50%; background: #25d366; color: #fff; font-size: 30px; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 28px rgba(0,0,0,.25); transition: transform .2s; }
+.wa-float:hover { transform: scale(1.07); }
+
+/* REVEAL */
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+.reveal.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .reveal { opacity: 1; transform: none; transition: none; }
+    * { transition: none !important; }
 }
-.footer p {
-    margin-bottom: 10px;
-}
-.footer .social {
-    justify-content: center;
-}
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+
 /* RESPONSIVE */
-@media (max-width: 768px) {
-    .navbar {
-        padding: 15px 20px;
-    }
-    .navbar-left {
-        gap: 15px;
-    }
-    .nav-links {
-        display: none;
-    }
-    .hero h1 {
-        font-size: 40px;
-    }
-    .services, .portfolio {
-        grid-template-columns: 1fr;
-        padding: 30px;
-    }
-    .about-grid {
-        grid-template-columns: 1fr;
-    }
-    .contact-form {
-        padding: 30px;
-    }
-    .cta {
-        padding: 60px 30px;
-    }
-    .contact-options {
-        margin-bottom: 30px;
-    }
-    .contact-card {
-        width: 100%;
-    }
+@media (max-width: 1080px) {
+    .solutions { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    .strip .wrap { grid-template-columns: repeat(2, 1fr); }
+    .strip-item { border-bottom: 1px solid rgba(255,255,255,.12); }
+    .why-grid, .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 48px; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 860px) {
+    .topbar-info .hide-sm { display: none; }
+    .menu-toggle { display: inline-flex; align-items: center; justify-content: center; }
+    .nav { position: absolute; top: 80px; left: 0; right: 0; background: #fff; flex-direction: column; align-items: stretch; gap: 0; padding: 8px 24px 24px; border-bottom: 1px solid var(--line); box-shadow: 0 16px 30px rgba(1,43,77,.1); display: none; }
+    .nav.open { display: flex; }
+    .nav a.link { padding: 14px 0; border-bottom: 1px solid var(--line); }
+    .nav .btn { margin-top: 16px; justify-content: center; }
+    .steps { grid-template-columns: 1fr 1fr; row-gap: 40px; }
+    .steps::before { display: none; }
+    .more { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+    .section { padding: 72px 0; }
+    .topbar .social { display: none; }
+    .header .wrap { height: 70px; }
+    .nav { top: 70px; }
+    .brand img { height: 44px; }
+    .hero { min-height: auto; }
+    .hero::before { background: linear-gradient(180deg, rgba(0,26,48,.8) 0%, rgba(0,26,48,.95) 100%); }
+    .hero .wrap { padding-top: 64px; padding-bottom: 64px; }
+    .hero-actions .btn { width: 100%; justify-content: center; }
+    .solutions, .steps, .mv, .form-row { grid-template-columns: 1fr; }
+    .strip .wrap { grid-template-columns: 1fr; padding: 0; }
+    .strip-item { border-left: 0; border-right: 0 !important; padding: 18px 24px; }
+    .reason { grid-template-columns: 1fr; padding: 24px; gap: 14px; }
+    .reason-icon { width: 52px; height: 52px; font-size: 20px; }
+    .form { padding: 26px; }
+    .footer-grid { grid-template-columns: 1fr; gap: 36px; }
+    .feature { min-height: 300px; }
 }
 </style>
 </head>
 <body>
-<div class="navbar" id="navbar">
-    <div class="navbar-left">
-        <div class="logo">
-            <a onclick="showSection('home')" style="cursor: pointer;">
-                <img src="logo_vektorix.png" alt="Vektorix Automation" class="logo-img">
+
+<div class="topbar">
+    <div class="wrap">
+        <div class="topbar-info">
+            <span><i class="fas fa-location-dot"></i> República Dominicana</span>
+            <a href="mailto:info@vektorixautomation.com" class="hide-sm"><i class="fas fa-envelope"></i> info@vektorixautomation.com</a>
+            <a href="https://wa.me/18495771497" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> +1 849-577-1497</a>
+        </div>
+        <div class="social">
+            <a href="https://www.linkedin.com/company/vektorix-automation/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            <a href="https://www.facebook.com/profile.php?id=61597555796709" target="_blank" rel="noopener" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://www.instagram.com/vektorix_automation" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="https://wa.me/18495771497" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+        </div>
+    </div>
+</div>
+
+<header class="header" id="header">
+    <div class="wrap">
+        <a href="#inicio" class="brand"><img src="img/logo.png" alt="Vektorix Automation"></a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false"><i class="fas fa-bars"></i></button>
+        <nav class="nav" id="nav">
+            <a class="link" href="#soluciones">Soluciones</a>
+            <a class="link" href="#por-que">Por qué Vektorix</a>
+            <a class="link" href="#proceso">Cómo trabajamos</a>
+            <a class="link" href="#nosotros">Nosotros</a>
+            <a class="link" href="#contacto">Contacto</a>
+            <a class="btn btn-primary" href="https://wa.me/18495771497?text=Hola%2C%20quiero%20agendar%20un%20diagn%C3%B3stico" target="_blank" rel="noopener">Agenda un diagnóstico</a>
+        </nav>
+    </div>
+</header>
+
+<main>
+<section class="hero" id="inicio">
+    <div class="hero-bg" role="img" aria-label="Línea de producción automatizada"></div>
+    <div class="wrap">
+        <div class="hero-content">
+            <span class="kicker">Ingeniería mecatrónica industrial</span>
+            <h1>Tú nos cuentas el problema. Nosotros lo resolvemos.</h1>
+            <p>Ingeniería mecatrónica para plantas industriales en República Dominicana: piezas, máquinas, PLC y automatización, con un solo proveedor.</p>
+            <div class="hero-actions">
+                <a class="btn btn-primary" href="https://wa.me/18495771497?text=Hola%2C%20quiero%20agendar%20un%20diagn%C3%B3stico" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> Agenda un diagnóstico</a>
+                <a class="btn btn-ghost" href="#soluciones">Ver soluciones <i class="fas fa-arrow-right"></i></a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="strip">
+    <div class="wrap">
+        <div class="strip-item"><i class="fas fa-gears"></i><div><strong>Mecánica</strong><span>Diseño y fabricación</span></div></div>
+        <div class="strip-item"><i class="fas fa-bolt"></i><div><strong>Electrónica</strong><span>Tableros y sensores</span></div></div>
+        <div class="strip-item"><i class="fas fa-microchip"></i><div><strong>PLC y control</strong><span>Programación y diagnóstico</span></div></div>
+        <div class="strip-item"><i class="fas fa-compass-drafting"></i><div><strong>Prototipos</strong><span>De la idea a la pieza real</span></div></div>
+    </div>
+</div>
+
+<section class="section" id="soluciones">
+    <div class="wrap">
+        <div class="section-head reveal">
+            <span class="kicker">Soluciones</span>
+            <h2>Lo que hacemos por tu planta</h2>
+            <p>Desde una pieza que no se consigue hasta una línea automatizada. Un mismo equipo de ingeniería se encarga de todo.</p>
+        </div>
+        <div class="solutions">
+            <article class="card reveal">
+                <div class="card-media" style="background-image:url('img/piezas.jpg')"><span class="card-icon"><i class="fas fa-cog"></i></span></div>
+                <div class="card-body">
+                    <h3>Piezas y repuestos</h3>
+                    <p>Diseño y fabricación de piezas y repuestos difíciles de conseguir.</p>
+                    <a class="card-link" href="https://wa.me/18495771497?text=Hola%2C%20necesito%20una%20pieza%20o%20repuesto" target="_blank" rel="noopener">Consultar <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </article>
+            <article class="card reveal">
+                <div class="card-media" style="background-image:url('img/maquinas.jpg')"><span class="card-icon"><i class="fas fa-industry"></i></span></div>
+                <div class="card-body">
+                    <h3>Máquinas a la medida</h3>
+                    <p>Diseño, construcción y mejora de máquinas para tu línea.</p>
+                    <a class="card-link" href="https://wa.me/18495771497?text=Hola%2C%20quiero%20consultar%20sobre%20una%20m%C3%A1quina%20a%20la%20medida" target="_blank" rel="noopener">Consultar <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </article>
+            <article class="card reveal">
+                <div class="card-media plc"><svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#02355f"/><stop offset="1" stop-color="#001a30"/></linearGradient><linearGradient id="mod" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e9eef3"/><stop offset="1" stop-color="#c9d3de"/></linearGradient><linearGradient id="cpu" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2a3a4c"/><stop offset="1" stop-color="#1a2734"/></linearGradient><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="rgba(255,255,255,.05)"/></pattern><radialGradient id="glow" cx=".7" cy=".2" r=".7"><stop offset="0" stop-color="rgba(10,124,255,.45)"/><stop offset="1" stop-color="rgba(10,124,255,0)"/></radialGradient></defs><rect width="400" height="300" fill="url(#bg)"/><rect width="400" height="300" fill="url(#grid)"/><rect width="400" height="300" fill="url(#glow)"/><rect x="20" y="40" width="360" height="22" rx="2" fill="#5b6b7c"/><g fill="#4a5868"><rect x="24" y="44" width="8" height="14"/><rect x="38" y="44" width="8" height="14"/><rect x="52" y="44" width="8" height="14"/><rect x="66" y="44" width="8" height="14"/><rect x="80" y="44" width="8" height="14"/><rect x="94" y="44" width="8" height="14"/><rect x="108" y="44" width="8" height="14"/><rect x="122" y="44" width="8" height="14"/><rect x="136" y="44" width="8" height="14"/><rect x="150" y="44" width="8" height="14"/><rect x="164" y="44" width="8" height="14"/><rect x="178" y="44" width="8" height="14"/><rect x="192" y="44" width="8" height="14"/><rect x="206" y="44" width="8" height="14"/><rect x="220" y="44" width="8" height="14"/><rect x="234" y="44" width="8" height="14"/><rect x="248" y="44" width="8" height="14"/><rect x="262" y="44" width="8" height="14"/><rect x="276" y="44" width="8" height="14"/><rect x="290" y="44" width="8" height="14"/><rect x="304" y="44" width="8" height="14"/><rect x="318" y="44" width="8" height="14"/><rect x="332" y="44" width="8" height="14"/><rect x="346" y="44" width="8" height="14"/><rect x="360" y="44" width="8" height="14"/></g><rect x="20" y="246" width="360" height="22" rx="2" fill="#5b6b7c"/><g fill="#4a5868"><rect x="24" y="250" width="8" height="14"/><rect x="38" y="250" width="8" height="14"/><rect x="52" y="250" width="8" height="14"/><rect x="66" y="250" width="8" height="14"/><rect x="80" y="250" width="8" height="14"/><rect x="94" y="250" width="8" height="14"/><rect x="108" y="250" width="8" height="14"/><rect x="122" y="250" width="8" height="14"/><rect x="136" y="250" width="8" height="14"/><rect x="150" y="250" width="8" height="14"/><rect x="164" y="250" width="8" height="14"/><rect x="178" y="250" width="8" height="14"/><rect x="192" y="250" width="8" height="14"/><rect x="206" y="250" width="8" height="14"/><rect x="220" y="250" width="8" height="14"/><rect x="234" y="250" width="8" height="14"/><rect x="248" y="250" width="8" height="14"/><rect x="262" y="250" width="8" height="14"/><rect x="276" y="250" width="8" height="14"/><rect x="290" y="250" width="8" height="14"/><rect x="304" y="250" width="8" height="14"/><rect x="318" y="250" width="8" height="14"/><rect x="332" y="250" width="8" height="14"/><rect x="346" y="250" width="8" height="14"/><rect x="360" y="250" width="8" height="14"/></g><rect x="20" y="150" width="360" height="12" fill="#a9b4c0"/><rect x="20" y="153" width="360" height="6" fill="#8994a1"/><g><rect x="38" y="82" width="52" height="148" rx="3" fill="url(#mod)" stroke="#7d8a98"/><rect x="46" y="96" width="36" height="10" rx="1" fill="#9aa8b8"/><circle cx="46.0" cy="120" r="3.2" fill="#9aa8b8"/><line x1="44.0" y1="120" x2="48.0" y2="120" stroke="#4a5868" stroke-width="1.2"/><circle cx="58.0" cy="120" r="3.2" fill="#9aa8b8"/><line x1="56.0" y1="120" x2="60.0" y2="120" stroke="#4a5868" stroke-width="1.2"/><circle cx="70.0" cy="120" r="3.2" fill="#9aa8b8"/><line x1="68.0" y1="120" x2="72.0" y2="120" stroke="#4a5868" stroke-width="1.2"/><circle cx="82.0" cy="120" r="3.2" fill="#9aa8b8"/><line x1="80.0" y1="120" x2="84.0" y2="120" stroke="#4a5868" stroke-width="1.2"/><circle cx="46.0" cy="212" r="3.2" fill="#9aa8b8"/><line x1="44.0" y1="212" x2="48.0" y2="212" stroke="#4a5868" stroke-width="1.2"/><circle cx="58.0" cy="212" r="3.2" fill="#9aa8b8"/><line x1="56.0" y1="212" x2="60.0" y2="212" stroke="#4a5868" stroke-width="1.2"/><circle cx="70.0" cy="212" r="3.2" fill="#9aa8b8"/><line x1="68.0" y1="212" x2="72.0" y2="212" stroke="#4a5868" stroke-width="1.2"/><circle cx="82.0" cy="212" r="3.2" fill="#9aa8b8"/><line x1="80.0" y1="212" x2="84.0" y2="212" stroke="#4a5868" stroke-width="1.2"/><circle cx="52" cy="160" r="3" fill="#22c55e"/><text x="60" y="163" font-size="7" fill="#4a5868" font-family="Arial">DC OK</text><text x="64" y="190" font-size="9" font-weight="700" fill="#4a5868" text-anchor="middle" font-family="Arial">24V</text></g><g><rect x="96" y="78" width="80" height="156" rx="3" fill="url(#cpu)" stroke="#0d151e"/><rect x="104" y="88" width="64" height="30" rx="2" fill="#0b1219" stroke="#0a7cff" stroke-opacity=".6"/><text x="136" y="107" font-size="10" fill="#7fb8ff" text-anchor="middle" font-family="monospace">RUN</text><circle cx="108" cy="132" r="3" fill="#22c55e"/><text x="116" y="135" font-size="7" fill="#9aa8b8" font-family="Arial">RUN</text><circle cx="108" cy="144" r="3" fill="#f5b301"/><text x="116" y="147" font-size="7" fill="#9aa8b8" font-family="Arial">STOP</text><circle cx="108" cy="156" r="3" fill="#22c55e"/><text x="116" y="159" font-size="7" fill="#9aa8b8" font-family="Arial">LINK</text><circle cx="108" cy="168" r="3" fill="#0a7cff"/><text x="116" y="171" font-size="7" fill="#9aa8b8" font-family="Arial">COM</text><rect x="146" y="130" width="22" height="16" rx="2" fill="#0b1219"/><rect x="150" y="134" width="14" height="8" fill="#3b4a5a"/><rect x="146" y="152" width="22" height="16" rx="2" fill="#0b1219"/><rect x="150" y="156" width="14" height="8" fill="#3b4a5a"/><rect x="104" y="186" width="64" height="34" rx="2" fill="#24323f"/><text x="136" y="207" font-size="9" font-weight="700" fill="#e9eef3" text-anchor="middle" font-family="Arial" letter-spacing="1">CPU</text></g><g><rect x="182" y="82" width="40" height="148" rx="3" fill="url(#mod)" stroke="#7d8a98"/><circle cx="190.0" cy="98" r="3.2" fill="#9aa8b8"/><line x1="188.0" y1="98" x2="192.0" y2="98" stroke="#4a5868" stroke-width="1.2"/><circle cx="202.0" cy="98" r="3.2" fill="#9aa8b8"/><line x1="200.0" y1="98" x2="204.0" y2="98" stroke="#4a5868" stroke-width="1.2"/><circle cx="214.0" cy="98" r="3.2" fill="#9aa8b8"/><line x1="212.0" y1="98" x2="216.0" y2="98" stroke="#4a5868" stroke-width="1.2"/><circle cx="190.0" cy="110" r="3.2" fill="#9aa8b8"/><line x1="188.0" y1="110" x2="192.0" y2="110" stroke="#4a5868" stroke-width="1.2"/><circle cx="202.0" cy="110" r="3.2" fill="#9aa8b8"/><line x1="200.0" y1="110" x2="204.0" y2="110" stroke="#4a5868" stroke-width="1.2"/><circle cx="214.0" cy="110" r="3.2" fill="#9aa8b8"/><line x1="212.0" y1="110" x2="216.0" y2="110" stroke="#4a5868" stroke-width="1.2"/><rect x="190" y="132" width="9" height="5" rx="1" fill="#22c55e"/><rect x="204" y="132" width="9" height="5" rx="1" fill="#22c55e"/><rect x="190" y="141" width="9" height="5" rx="1" fill="#3b4a5a"/><rect x="204" y="141" width="9" height="5" rx="1" fill="#22c55e"/><rect x="190" y="150" width="9" height="5" rx="1" fill="#3b4a5a"/><rect x="204" y="150" width="9" height="5" rx="1" fill="#22c55e"/><rect x="190" y="159" width="9" height="5" rx="1" fill="#22c55e"/><rect x="204" y="159" width="9" height="5" rx="1" fill="#3b4a5a"/><circle cx="190.0" cy="200" r="3.2" fill="#9aa8b8"/><line x1="188.0" y1="200" x2="192.0" y2="200" stroke="#4a5868" stroke-width="1.2"/><circle cx="202.0" cy="200" r="3.2" fill="#9aa8b8"/><line x1="200.0" y1="200" x2="204.0" y2="200" stroke="#4a5868" stroke-width="1.2"/><circle cx="214.0" cy="200" r="3.2" fill="#9aa8b8"/><line x1="212.0" y1="200" x2="216.0" y2="200" stroke="#4a5868" stroke-width="1.2"/><circle cx="190.0" cy="212" r="3.2" fill="#9aa8b8"/><line x1="188.0" y1="212" x2="192.0" y2="212" stroke="#4a5868" stroke-width="1.2"/><circle cx="202.0" cy="212" r="3.2" fill="#9aa8b8"/><line x1="200.0" y1="212" x2="204.0" y2="212" stroke="#4a5868" stroke-width="1.2"/><circle cx="214.0" cy="212" r="3.2" fill="#9aa8b8"/><line x1="212.0" y1="212" x2="216.0" y2="212" stroke="#4a5868" stroke-width="1.2"/><text x="202" y="186" font-size="7" font-weight="700" fill="#4a5868" text-anchor="middle" font-family="Arial">DI 8</text></g><g><rect x="226" y="82" width="40" height="148" rx="3" fill="url(#mod)" stroke="#7d8a98"/><circle cx="234.0" cy="98" r="3.2" fill="#9aa8b8"/><line x1="232.0" y1="98" x2="236.0" y2="98" stroke="#4a5868" stroke-width="1.2"/><circle cx="246.0" cy="98" r="3.2" fill="#9aa8b8"/><line x1="244.0" y1="98" x2="248.0" y2="98" stroke="#4a5868" stroke-width="1.2"/><circle cx="258.0" cy="98" r="3.2" fill="#9aa8b8"/><line x1="256.0" y1="98" x2="260.0" y2="98" stroke="#4a5868" stroke-width="1.2"/><circle cx="234.0" cy="110" r="3.2" fill="#9aa8b8"/><line x1="232.0" y1="110" x2="236.0" y2="110" stroke="#4a5868" stroke-width="1.2"/><circle cx="246.0" cy="110" r="3.2" fill="#9aa8b8"/><line x1="244.0" y1="110" x2="248.0" y2="110" stroke="#4a5868" stroke-width="1.2"/><circle cx="258.0" cy="110" r="3.2" fill="#9aa8b8"/><line x1="256.0" y1="110" x2="260.0" y2="110" stroke="#4a5868" stroke-width="1.2"/><rect x="234" y="132" width="9" height="5" rx="1" fill="#3b4a5a"/><rect x="248" y="132" width="9" height="5" rx="1" fill="#22c55e"/><rect x="234" y="141" width="9" height="5" rx="1" fill="#22c55e"/><rect x="248" y="141" width="9" height="5" rx="1" fill="#3b4a5a"/><rect x="234" y="150" width="9" height="5" rx="1" fill="#22c55e"/><rect x="248" y="150" width="9" height="5" rx="1" fill="#3b4a5a"/><rect x="234" y="159" width="9" height="5" rx="1" fill="#22c55e"/><rect x="248" y="159" width="9" height="5" rx="1" fill="#22c55e"/><circle cx="234.0" cy="200" r="3.2" fill="#9aa8b8"/><line x1="232.0" y1="200" x2="236.0" y2="200" stroke="#4a5868" stroke-width="1.2"/><circle cx="246.0" cy="200" r="3.2" fill="#9aa8b8"/><line x1="244.0" y1="200" x2="248.0" y2="200" stroke="#4a5868" stroke-width="1.2"/><circle cx="258.0" cy="200" r="3.2" fill="#9aa8b8"/><line x1="256.0" y1="200" x2="260.0" y2="200" stroke="#4a5868" stroke-width="1.2"/><circle cx="234.0" cy="212" r="3.2" fill="#9aa8b8"/><line x1="232.0" y1="212" x2="236.0" y2="212" stroke="#4a5868" stroke-width="1.2"/><circle cx="246.0" cy="212" r="3.2" fill="#9aa8b8"/><line x1="244.0" y1="212" x2="248.0" y2="212" stroke="#4a5868" stroke-width="1.2"/><circle cx="258.0" cy="212" r="3.2" fill="#9aa8b8"/><line x1="256.0" y1="212" x2="260.0" y2="212" stroke="#4a5868" stroke-width="1.2"/><text x="246" y="186" font-size="7" font-weight="700" fill="#4a5868" text-anchor="middle" font-family="Arial">DI 8</text></g><g><rect x="270" y="82" width="40" height="148" rx="3" fill="url(#mod)" stroke="#7d8a98"/><circle cx="278.0" cy="98" r="3.2" fill="#9aa8b8"/><line x1="276.0" y1="98" x2="280.0" y2="98" stroke="#4a5868" stroke-width="1.2"/><circle cx="290.0" cy="98" r="3.2" fill="#9aa8b8"/><line x1="288.0" y1="98" x2="292.0" y2="98" stroke="#4a5868" stroke-width="1.2"/><circle cx="302.0" cy="98" r="3.2" fill="#9aa8b8"/><line x1="300.0" y1="98" x2="304.0" y2="98" stroke="#4a5868" stroke-width="1.2"/><circle cx="278.0" cy="110" r="3.2" fill="#9aa8b8"/><line x1="276.0" y1="110" x2="280.0" y2="110" stroke="#4a5868" stroke-width="1.2"/><circle cx="290.0" cy="110" r="3.2" fill="#9aa8b8"/><line x1="288.0" y1="110" x2="292.0" y2="110" stroke="#4a5868" stroke-width="1.2"/><circle cx="302.0" cy="110" r="3.2" fill="#9aa8b8"/><line x1="300.0" y1="110" x2="304.0" y2="110" stroke="#4a5868" stroke-width="1.2"/><rect x="278" y="132" width="9" height="5" rx="1" fill="#22c55e"/><rect x="292" y="132" width="9" height="5" rx="1" fill="#3b4a5a"/><rect x="278" y="141" width="9" height="5" rx="1" fill="#22c55e"/><rect x="292" y="141" width="9" height="5" rx="1" fill="#22c55e"/><rect x="278" y="150" width="9" height="5" rx="1" fill="#3b4a5a"/><rect x="292" y="150" width="9" height="5" rx="1" fill="#22c55e"/><rect x="278" y="159" width="9" height="5" rx="1" fill="#3b4a5a"/><rect x="292" y="159" width="9" height="5" rx="1" fill="#22c55e"/><circle cx="278.0" cy="200" r="3.2" fill="#9aa8b8"/><line x1="276.0" y1="200" x2="280.0" y2="200" stroke="#4a5868" stroke-width="1.2"/><circle cx="290.0" cy="200" r="3.2" fill="#9aa8b8"/><line x1="288.0" y1="200" x2="292.0" y2="200" stroke="#4a5868" stroke-width="1.2"/><circle cx="302.0" cy="200" r="3.2" fill="#9aa8b8"/><line x1="300.0" y1="200" x2="304.0" y2="200" stroke="#4a5868" stroke-width="1.2"/><circle cx="278.0" cy="212" r="3.2" fill="#9aa8b8"/><line x1="276.0" y1="212" x2="280.0" y2="212" stroke="#4a5868" stroke-width="1.2"/><circle cx="290.0" cy="212" r="3.2" fill="#9aa8b8"/><line x1="288.0" y1="212" x2="292.0" y2="212" stroke="#4a5868" stroke-width="1.2"/><circle cx="302.0" cy="212" r="3.2" fill="#9aa8b8"/><line x1="300.0" y1="212" x2="304.0" y2="212" stroke="#4a5868" stroke-width="1.2"/><text x="290" y="186" font-size="7" font-weight="700" fill="#4a5868" text-anchor="middle" font-family="Arial">DO 8</text></g><g><rect x="314" y="82" width="40" height="148" rx="3" fill="url(#mod)" stroke="#7d8a98"/><circle cx="322.0" cy="98" r="3.2" fill="#9aa8b8"/><line x1="320.0" y1="98" x2="324.0" y2="98" stroke="#4a5868" stroke-width="1.2"/><circle cx="334.0" cy="98" r="3.2" fill="#9aa8b8"/><line x1="332.0" y1="98" x2="336.0" y2="98" stroke="#4a5868" stroke-width="1.2"/><circle cx="346.0" cy="98" r="3.2" fill="#9aa8b8"/><line x1="344.0" y1="98" x2="348.0" y2="98" stroke="#4a5868" stroke-width="1.2"/><circle cx="322.0" cy="110" r="3.2" fill="#9aa8b8"/><line x1="320.0" y1="110" x2="324.0" y2="110" stroke="#4a5868" stroke-width="1.2"/><circle cx="334.0" cy="110" r="3.2" fill="#9aa8b8"/><line x1="332.0" y1="110" x2="336.0" y2="110" stroke="#4a5868" stroke-width="1.2"/><circle cx="346.0" cy="110" r="3.2" fill="#9aa8b8"/><line x1="344.0" y1="110" x2="348.0" y2="110" stroke="#4a5868" stroke-width="1.2"/><rect x="322" y="132" width="9" height="5" rx="1" fill="#3b4a5a"/><rect x="336" y="132" width="9" height="5" rx="1" fill="#22c55e"/><rect x="322" y="141" width="9" height="5" rx="1" fill="#3b4a5a"/><rect x="336" y="141" width="9" height="5" rx="1" fill="#22c55e"/><rect x="322" y="150" width="9" height="5" rx="1" fill="#22c55e"/><rect x="336" y="150" width="9" height="5" rx="1" fill="#3b4a5a"/><rect x="322" y="159" width="9" height="5" rx="1" fill="#22c55e"/><rect x="336" y="159" width="9" height="5" rx="1" fill="#3b4a5a"/><circle cx="322.0" cy="200" r="3.2" fill="#9aa8b8"/><line x1="320.0" y1="200" x2="324.0" y2="200" stroke="#4a5868" stroke-width="1.2"/><circle cx="334.0" cy="200" r="3.2" fill="#9aa8b8"/><line x1="332.0" y1="200" x2="336.0" y2="200" stroke="#4a5868" stroke-width="1.2"/><circle cx="346.0" cy="200" r="3.2" fill="#9aa8b8"/><line x1="344.0" y1="200" x2="348.0" y2="200" stroke="#4a5868" stroke-width="1.2"/><circle cx="322.0" cy="212" r="3.2" fill="#9aa8b8"/><line x1="320.0" y1="212" x2="324.0" y2="212" stroke="#4a5868" stroke-width="1.2"/><circle cx="334.0" cy="212" r="3.2" fill="#9aa8b8"/><line x1="332.0" y1="212" x2="336.0" y2="212" stroke="#4a5868" stroke-width="1.2"/><circle cx="346.0" cy="212" r="3.2" fill="#9aa8b8"/><line x1="344.0" y1="212" x2="348.0" y2="212" stroke="#4a5868" stroke-width="1.2"/><text x="334" y="186" font-size="7" font-weight="700" fill="#4a5868" text-anchor="middle" font-family="Arial">AI 8</text></g><path d="M190 62 C190 76 190 84 190 98" stroke="#0a7cff" stroke-width="2" fill="none"/><path d="M190 212 C190 228 190 236 190 246" stroke="#0a7cff" stroke-width="2" fill="none"/><path d="M202 62 C202 76 202 84 202 98" stroke="#e5484d" stroke-width="2" fill="none"/><path d="M202 212 C202 228 202 236 202 246" stroke="#e5484d" stroke-width="2" fill="none"/><path d="M214 62 C214 76 214 84 214 98" stroke="#f5b301" stroke-width="2" fill="none"/><path d="M214 212 C214 228 214 236 214 246" stroke="#f5b301" stroke-width="2" fill="none"/><path d="M234 62 C234 76 234 84 234 98" stroke="#e5484d" stroke-width="2" fill="none"/><path d="M234 212 C234 228 234 236 234 246" stroke="#e5484d" stroke-width="2" fill="none"/><path d="M246 62 C246 76 246 84 246 98" stroke="#f5b301" stroke-width="2" fill="none"/><path d="M246 212 C246 228 246 236 246 246" stroke="#f5b301" stroke-width="2" fill="none"/><path d="M258 62 C258 76 258 84 258 98" stroke="#0a7cff" stroke-width="2" fill="none"/><path d="M258 212 C258 228 258 236 258 246" stroke="#0a7cff" stroke-width="2" fill="none"/><path d="M278 62 C278 76 278 84 278 98" stroke="#f5b301" stroke-width="2" fill="none"/><path d="M278 212 C278 228 278 236 278 246" stroke="#f5b301" stroke-width="2" fill="none"/><path d="M290 62 C290 76 290 84 290 98" stroke="#0a7cff" stroke-width="2" fill="none"/><path d="M290 212 C290 228 290 236 290 246" stroke="#0a7cff" stroke-width="2" fill="none"/><path d="M302 62 C302 76 302 84 302 98" stroke="#e5484d" stroke-width="2" fill="none"/><path d="M302 212 C302 228 302 236 302 246" stroke="#e5484d" stroke-width="2" fill="none"/><path d="M322 62 C322 76 322 84 322 98" stroke="#0a7cff" stroke-width="2" fill="none"/><path d="M322 212 C322 228 322 236 322 246" stroke="#0a7cff" stroke-width="2" fill="none"/><path d="M334 62 C334 76 334 84 334 98" stroke="#e5484d" stroke-width="2" fill="none"/><path d="M334 212 C334 228 334 236 334 246" stroke="#e5484d" stroke-width="2" fill="none"/><path d="M346 62 C346 76 346 84 346 98" stroke="#16a34a" stroke-width="2" fill="none"/><path d="M346 212 C346 228 346 236 346 246" stroke="#16a34a" stroke-width="2" fill="none"/><path d="M47 62 V120 M81 62 V120" stroke="#e5484d" stroke-width="2"/><path d="M55 212 V246 M73 212 V246" stroke="#0a7cff" stroke-width="2"/></svg><span class="card-icon"><i class="fas fa-network-wired"></i></span></div>
+                <div class="card-body">
+                    <h3>PLC</h3>
+                    <p>Programación, modernización y diagnóstico de sistemas de control.</p>
+                    <a class="card-link" href="https://wa.me/18495771497?text=Hola%2C%20quiero%20consultar%20sobre%20PLC%20y%20control" target="_blank" rel="noopener">Consultar <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </article>
+            <article class="card reveal">
+                <div class="card-media plc"><svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><pattern id="bp1" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" fill="none" stroke="rgba(255,255,255,.06)"/></pattern><pattern id="bp2" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M50 0H0V50" fill="none" stroke="rgba(255,255,255,.12)"/></pattern></defs><rect width="400" height="300" fill="#0a4a8a"/><rect width="400" height="300" fill="url(#bp1)"/><rect width="400" height="300" fill="url(#bp2)"/><polygon points="202.0,150.0 211.6,156.9 210.4,163.8 199.1,167.2 196.9,172.6 202.5,183.0 198.5,188.7 186.8,186.8 182.4,190.7 183.0,202.5 176.9,205.9 167.2,199.1 161.6,200.7 156.9,211.6 150.0,212.0 144.2,201.7 138.4,200.7 129.5,208.5 123.1,205.9 122.3,194.0 117.6,190.7 106.2,193.8 101.5,188.7 106.0,177.7 103.1,172.6 91.5,170.5 89.6,163.8 98.3,155.8 98.0,150.0 88.4,143.1 89.6,136.2 100.9,132.8 103.1,127.4 97.5,117.0 101.5,111.3 113.2,113.2 117.6,109.3 117.0,97.5 123.1,94.1 132.8,100.9 138.4,99.3 143.1,88.4 150.0,88.0 155.8,98.3 161.6,99.3 170.5,91.5 176.9,94.1 177.7,106.0 182.4,109.3 193.8,106.2 198.5,111.3 194.0,122.3 196.9,127.4 208.5,129.5 210.4,136.2 201.7,144.2" fill="none" stroke="#e6f1ff" stroke-width="2"/><circle cx="150" cy="150" r="30" fill="none" stroke="#e6f1ff" stroke-width="2"/><circle cx="150" cy="150" r="12" fill="none" stroke="#e6f1ff" stroke-width="2"/><rect x="147" y="134" width="6" height="6" fill="none" stroke="#e6f1ff" stroke-width="2"/><path d="M70 150 H230 M150 70 V230" stroke="#7fb8ff" stroke-width="1" stroke-dasharray="8 4 2 4"/><path d="M88 238 V250 M212 238 V250 M88 246 H212" stroke="#7fb8ff" stroke-width="1.2"/><path d="M88 246 l8 -3 v6z M212 246 l-8 -3 v6z" fill="#7fb8ff"/><text x="150" y="242" font-size="11" fill="#e6f1ff" text-anchor="middle" font-family="monospace">Ø124</text><rect x="262" y="96" width="34" height="108" fill="none" stroke="#e6f1ff" stroke-width="2"/><rect x="296" y="132" width="60" height="36" fill="none" stroke="#e6f1ff" stroke-width="2"/><path d="M262 150 H370" stroke="#7fb8ff" stroke-width="1" stroke-dasharray="8 4 2 4"/><path d="M262 88 V80 M296 88 V80 M262 84 H296" stroke="#7fb8ff" stroke-width="1.2"/><text x="279" y="76" font-size="10" fill="#e6f1ff" text-anchor="middle" font-family="monospace">18</text><path d="M364 132 H372 M364 168 H372 M368 132 V168" stroke="#7fb8ff" stroke-width="1.2"/><text x="376" y="154" font-size="10" fill="#e6f1ff" font-family="monospace">Ø20</text><rect x="250" y="226" width="130" height="50" fill="none" stroke="#e6f1ff" stroke-width="1.5"/><path d="M250 244 H380 M315 244 V276" stroke="#e6f1ff" stroke-width="1"/><text x="258" y="239" font-size="9" fill="#e6f1ff" font-family="monospace">PROTOTIPO · REV A</text><text x="258" y="262" font-size="8" fill="#bcd6f5" font-family="monospace">ESC 1:2</text><text x="322" y="262" font-size="8" fill="#bcd6f5" font-family="monospace">VEKTORIX</text><rect x="14" y="14" width="372" height="272" fill="none" stroke="rgba(230,241,255,.5)" stroke-width="1"/></svg><span class="card-icon"><i class="fas fa-compass-drafting"></i></span></div>
+                <div class="card-body">
+                    <h3>Prototipos</h3>
+                    <p>Tu idea llevada a un prototipo funcional, listo para probar.</p>
+                    <a class="card-link" href="https://wa.me/18495771497?text=Hola%2C%20quiero%20consultar%20sobre%20un%20prototipo" target="_blank" rel="noopener">Consultar <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </article>
+        </div>
+        <div class="more">
+            <a class="feature reveal" href="https://wa.me/18495771497?text=Hola%2C%20quiero%20una%20asesor%C3%ADa" target="_blank" rel="noopener" style="background-image:url('img/asesoria.jpg');background-position:center 22%">
+                <div class="feature-body">
+                    <h3>Asesoría técnica</h3>
+                    <p>Detectamos pérdidas en tu operación y te proponemos cómo eliminarlas.</p>
+                </div>
             </a>
         </div>
     </div>
-    <div class="navbar-right">
-        <div class="nav-links">
-            <a onclick="showSection('home')">Inicio</a>
-            <a onclick="showSection('services')">Servicios</a>
-            <a onclick="showSection('about')">Nosotros</a>
+</section>
+
+<section class="section why" id="por-que">
+    <div class="wrap why-grid">
+        <div class="why-intro reveal">
+            <span class="kicker">¿Por qué elegirnos?</span>
+            <h2>Un solo equipo, de la falla a la solución</h2>
+            <p>No tienes que coordinar a un mecánico, un electricista y un programador por separado. Nosotros entendemos la máquina completa.</p>
+            <a class="btn btn-outline" href="#contacto">Hablar con un ingeniero</a>
         </div>
-        <div class="social">
-            <a href="https://www.linkedin.com/in/vecktorix-automation-a0423a3bb" target="_blank"><i class="fab fa-linkedin"></i></a>
-            <a href="https://wa.me/18495771497" target="_blank"><i class="fab fa-whatsapp"></i></a>
-            <a href="https://facebook.com/vektorix-automation" target="_blank"><i class="fab fa-facebook"></i></a>
-            <a href="https://www.instagram.com/vektorixautomation?srtk=MXVndnEzMDBvMTlmYw==" target="_blank"><i class="fab fa-instagram"></i></a>
+        <div class="reasons">
+            <div class="reason reveal">
+                <div class="reason-icon"><i class="fas fa-screwdriver-wrench"></i></div>
+                <div>
+                    <h3>Experiencia en planta</h3>
+                    <p>Venimos del mantenimiento industrial: conocemos el ritmo de una planta y lo que cuesta una máquina parada.</p>
+                </div>
+            </div>
+            <div class="reason reveal">
+                <div class="reason-icon"><i class="fas fa-microchip"></i></div>
+                <div>
+                    <h3>Ingeniería completa</h3>
+                    <p>Mecánica, electrónica y PLC en un mismo equipo, para resolver el problema de raíz.</p>
+                </div>
+            </div>
+            <div class="reason reveal">
+                <div class="reason-icon"><i class="fas fa-handshake"></i></div>
+                <div>
+                    <h3>Un solo proveedor</h3>
+                    <p>Desde el diagnóstico hasta la puesta en marcha. Un solo contacto y un solo responsable.</p>
+                </div>
+            </div>
         </div>
     </div>
-</div>
-<!-- HOME -->
-<div id="home" class="section active">
-    <div class="hero">
+</section>
+
+<section class="section" id="proceso">
+    <div class="wrap">
+        <div class="section-head reveal">
+            <span class="kicker">Cómo trabajamos</span>
+            <h2>Un proceso claro, sin sorpresas</h2>
+            <p>Sabes en todo momento qué estamos haciendo y qué sigue.</p>
+        </div>
+        <div class="steps">
+            <div class="step reveal">
+                <div class="step-dot"><i class="fas fa-magnifying-glass"></i></div>
+                <h3>Diagnóstico</h3>
+                <p>Visitamos la planta, vemos el equipo y entendemos el problema real.</p>
+            </div>
+            <div class="step reveal">
+                <div class="step-dot"><i class="fas fa-file-pen"></i></div>
+                <h3>Propuesta</h3>
+                <p>Te presentamos la solución, el alcance, el tiempo y el costo.</p>
+            </div>
+            <div class="step reveal">
+                <div class="step-dot"><i class="fas fa-helmet-safety"></i></div>
+                <h3>Ejecución</h3>
+                <p>Diseñamos, fabricamos, programamos e instalamos.</p>
+            </div>
+            <div class="step reveal">
+                <div class="step-dot"><i class="fas fa-circle-check"></i></div>
+                <h3>Puesta en marcha</h3>
+                <p>Probamos con tu equipo, entregamos y damos seguimiento.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section why" id="nosotros">
+    <div class="wrap about-grid">
+        <div class="about-img reveal" role="img" aria-label="Técnicos de Vektorix en planta"></div>
+        <div class="about-text reveal">
+            <span class="kicker">Nosotros</span>
+            <h2>Ingeniería que genera resultados</h2>
+            <p>Vektorix Automation es una empresa dominicana de ingeniería mecatrónica. Diseñamos piezas, máquinas, prototipos y sistemas de control para que los procesos de nuestros clientes sean más eficientes, seguros y escalables.</p>
+            <div class="mv">
+                <div>
+                    <h4><i class="fas fa-bullseye"></i> Misión</h4>
+                    <p>Implementar soluciones de ingeniería y automatización que optimicen los procesos productivos de nuestros clientes.</p>
+                </div>
+                <div>
+                    <h4><i class="fas fa-eye"></i> Visión</h4>
+                    <p>Ser la empresa de referencia en automatización industrial en la región, por la calidad y eficiencia de nuestras soluciones.</p>
+                </div>
+            </div>
+            <div class="values">
+                <span>Innovación</span><span>Compromiso</span><span>Responsabilidad</span><span>Orientación al cliente</span><span>Mejora continua</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="cta-band">
+    <div class="wrap">
         <div>
-            <h1>Reducimos costos industriales. Aumentamos tu producción.</h1>
-            <p>No vendemos tecnología. Entregamos resultados medibles.</p>
-            <button onclick="showSection('contact-options')">Solicitar cotización</button>
+            <h2>¿Tienes una máquina parada o un proceso que mejorar?</h2>
+            <p>Cuéntanos el problema y agendamos un diagnóstico.</p>
         </div>
+        <a class="btn" href="https://wa.me/18495771497?text=Hola%2C%20quiero%20agendar%20un%20diagn%C3%B3stico" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> Agenda un diagnóstico</a>
     </div>
-    <div class="why fade">
-        <h2>¿Por qué elegirnos?</h2>
-        <p><strong>No somos un proveedor más.</strong> Somos el equipo que elimina ineficiencias, automatiza procesos y hace que tu operación produzca más con menos.</p>
-    </div>
-    <div class="portfolio fade">
-        <div class="project" style="background-image: url('Diseno_de_maquinaria.png');"></div>
-        <div class="project" style="background-image: url('Vision_artificial.png');"></div>
-        <div class="project" style="background-image: url('Asesoria_profesional.png');"></div>
-    </div>
-    <div class="cta fade">
-        <h2>Tu competencia ya se está automatizando</h2>
-        <p class="cta-subtitle"><strong>No te quedes atrás</strong>. Empieza hoy.</p>
-        <p class="cta-description">Contáctanos por email o WhatsApp y descubre cómo Vektorix Automation puede transformar tu operación. Nuestro equipo está listo para ayudarte.</p>
-        
-        <div class="contact-options">
-            <div class="contact-card">
-                <i class="fas fa-envelope"></i>
-                <h3>Email</h3>
-                <p>Nos pondremos en contacto contigo</p>
-                <button onclick="showSection('contact-form')">Enviar correo</button>
-            </div>
-            <div class="contact-card">
-                <i class="fab fa-whatsapp"></i>
-                <h3>WhatsApp</h3>
-                <p>Te responderemos de inmediato</p>
-                <a href="https://wa.me/18495771497" target="_blank">
-                    <button>Escribir ahora</button>
+</section>
+
+<section class="section contact" id="contacto">
+    <div class="wrap">
+        <div class="section-head reveal">
+            <span class="kicker">Contacto</span>
+            <h2>Hablemos de tu planta</h2>
+            <p>Escríbenos por WhatsApp para una respuesta rápida, o déjanos un mensaje y te contactamos.</p>
+        </div>
+        <div class="contact-grid">
+            <div class="channels reveal">
+                <a class="channel" href="https://wa.me/18495771497?text=Hola%2C%20quiero%20agendar%20un%20diagn%C3%B3stico" target="_blank" rel="noopener">
+                    <i class="fab fa-whatsapp"></i>
+                    <div><small>WhatsApp</small><strong>+1 849-577-1497</strong></div>
                 </a>
+                <a class="channel" href="mailto:info@vektorixautomation.com">
+                    <i class="fas fa-envelope"></i>
+                    <div><small>Correo</small><strong>info@vektorixautomation.com</strong></div>
+                </a>
+                <div class="channel">
+                    <i class="fas fa-location-dot"></i>
+                    <div><small>Ubicación</small><strong>República Dominicana</strong></div>
+                </div>
             </div>
-        </div>
-        
-        <div id="contact-form" class="contact-form fade" style="display: none;">
-            <h2>Envíanos un mensaje</h2>
-            <form action="https://formsubmit.co/info@vektorixautomation.com" method="POST">
-            
+            <form class="form reveal" action="https://formsubmit.co/info@vektorixautomation.com" method="POST">
+                <h3>Envíanos un mensaje</h3>
                 <input type="hidden" name="_subject" value="Nueva solicitud desde la web de VEKTORIX">
                 <input type="hidden" name="_template" value="table">
-            
-                <div class="form-group">
-                    <i class="fas fa-user"></i>
-                    <input
-                        type="text"
-                        name="nombre"
-                        placeholder="Tu nombre"
-                        required>
+                <div class="form-row">
+                    <div class="field">
+                        <label for="nombre">Nombre</label>
+                        <input type="text" id="nombre" name="nombre" autocomplete="name" required>
+                    </div>
+                    <div class="field">
+                        <label for="empresa">Empresa</label>
+                        <input type="text" id="empresa" name="empresa" autocomplete="organization">
+                    </div>
                 </div>
-            
-                <div class="form-group">
-                    <i class="fas fa-envelope"></i>
-                    <input
-                        type="email"
-                        name="_replyto"
-                        placeholder="Tu email"
-                        required>
+                <div class="form-row">
+                    <div class="field">
+                        <label for="email">Correo</label>
+                        <input type="email" id="email" name="_replyto" autocomplete="email" required>
+                    </div>
+                    <div class="field">
+                        <label for="telefono">Teléfono</label>
+                        <input type="tel" id="telefono" name="telefono" autocomplete="tel">
+                    </div>
                 </div>
-            
-                <div class="form-group">
-                    <i class="fas fa-comment"></i>
-                    <textarea
-                        name="mensaje"
-                        placeholder="Tu mensaje"
-                        rows="5"
-                        required></textarea>
+                <div class="field">
+                    <label for="mensaje">¿Qué problema tienes?</label>
+                    <textarea id="mensaje" name="mensaje" required></textarea>
                 </div>
-            
-                <button type="submit">Enviar</button>
-            
+                <button type="submit" class="btn btn-primary">Enviar mensaje <i class="fas fa-paper-plane"></i></button>
             </form>
         </div>
     </div>
-</div>
-<!-- SERVICES -->
-<div id="services" class="section">
-    <div class="services-hero">
-        <div class="services-hero-content">
-            <h1>Nuestros Servicios</h1>
-            <p>Soluciones integrales de automatización diseñadas para tu industria</p>
-        </div>
-    </div>
-    <div class="services fade">
-        <div class="service">
-            <i class="fas fa-cogs"></i>
-            <h3>Automatización Industrial</h3>
-            <p>Optimiza procesos, reduce errores y baja costos operativos.</p>
-            <button onclick="cotizar('Automatización')">Cotizar</button>
-        </div>
-        <div class="service">
-            <i class="fas fa-industry"></i>
-            <h3>Diseño de Maquinaria</h3>
-            <p>Equipos personalizados adaptados a tu producción.</p>
-            <button onclick="cotizar('Maquinaria')">Cotizar</button>
-        </div>
-        <div class="service">
-            <i class="fas fa-robot"></i>
-            <h3>Robótica Industrial</h3>
-            <p>Automatiza tareas repetitivas y aumenta productividad.</p>
-            <button onclick="cotizar('Robótica')">Cotizar</button>
-        </div>
-        <div class="service">
-            <i class="fas fa-eye"></i>
-            <h3>Visión Artificial</h3>
-            <p>Control de calidad automatizado con precisión total.</p>
-            <button onclick="cotizar('Vision')">Cotizar</button>
-        </div>
-        <div class="service">
-            <i class="fas fa-chart-line"></i>
-            <h3>Asesoría Profesional</h3>
-            <p>Detectamos pérdidas y optimizamos tu operación.</p>
-            <button onclick="cotizar('Asesoria')">Cotizar</button>
-        </div>
-    </div>
-</div>
-<!-- ABOUT -->
-<div id="about" class="section">
-    <div class="about-banner">
-        <div class="about-banner-content">
-            <h1>Sobre Nosotros</h1>
-            <p>En Vektorix Automation desarrollamos soluciones industriales que aumentan productividad y reducen costos reales.</p>
-        </div>
-    </div>
-    <div class="about-content fade">
-        <h2>Ingeniería que genera resultados</h2>
-        <p>En Vektorix Automation somos una empresa orientada a la innovación tecnológica industrial, especializada en el desarrollo de soluciones de automatización, robótica y sistemas inteligentes. Nos enfocamos en transformar procesos tradicionales en sistemas eficientes, seguros y escalables.</p>
-        
-        <div class="about-grid">
-            <div class="about-card">
-                <i class="fas fa-bullseye"></i>
-                <h3>Misión</h3>
-                <p>Desarrollar e implementar soluciones tecnológicas innovadoras en automatización industrial, robótica y sistemas inteligentes, que optimicen los procesos productivos de nuestros clientes y promuevan la transformación digital de la industria.</p>
-            </div>
-            <div class="about-card">
-                <i class="fas fa-eye"></i>
-                <h3>Visión</h3>
-                <p>Ser una empresa líder en automatización industrial y desarrollo tecnológico en la región, reconocida por la calidad, innovación y eficiencia de nuestras soluciones.</p>
-            </div>
-            <div class="about-card">
-                <i class="fas fa-heart"></i>
-                <h3>Valores</h3>
-                <div class="valor">
-                    <h4>Innovación</h4>
-                    <p>Siempre a la vanguardia tecnológica.</p>
-                </div>
-                <div class="valor">
-                    <h4>Compromiso</h4>
-                    <p>Dedicación total a nuestros clientes.</p>
-                </div>
-                <div class="valor">
-                    <h4>Responsabilidad</h4>
-                    <p>Ética y sostenibilidad en cada proyecto.</p>
-                </div>
-                <div class="valor">
-                    <h4>Orientación al cliente</h4>
-                    <p>Soluciones personalizadas.</p>
-                </div>
-                <div class="valor">
-                    <h4>Mejora continua</h4>
-                    <p>Evolución constante de nuestros procesos.</p>
-                </div>
+</section>
+</main>
+
+<footer class="footer">
+    <div class="wrap footer-grid">
+        <div class="footer-brand">
+            <img src="img/logo-blanco.png" alt="Vektorix Automation">
+            <p>Ingeniería mecatrónica para plantas industriales en República Dominicana: piezas, máquinas, PLC y automatización, con un solo proveedor.</p>
+            <div class="social">
+                <a href="https://www.linkedin.com/company/vektorix-automation/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                <a href="https://www.facebook.com/profile.php?id=61597555796709" target="_blank" rel="noopener" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://www.instagram.com/vektorix_automation" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="https://wa.me/18495771497" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
             </div>
         </div>
+        <div>
+            <h4>Soluciones</h4>
+            <ul>
+                <li><a href="#soluciones">Piezas y repuestos</a></li>
+                <li><a href="#soluciones">Máquinas a la medida</a></li>
+                <li><a href="#soluciones">PLC</a></li>
+                <li><a href="#soluciones">Prototipos</a></li>
+                <li><a href="#soluciones">Asesoría técnica</a></li>
+            </ul>
+        </div>
+        <div>
+            <h4>Empresa</h4>
+            <ul>
+                <li><a href="#por-que">Por qué Vektorix</a></li>
+                <li><a href="#proceso">Cómo trabajamos</a></li>
+                <li><a href="#nosotros">Nosotros</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+        </div>
+        <div>
+            <h4>Contacto</h4>
+            <ul>
+                <li><a href="https://wa.me/18495771497" target="_blank" rel="noopener">+1 849-577-1497</a></li>
+                <li><a href="mailto:info@vektorixautomation.com">info@vektorixautomation.com</a></li>
+                <li>República Dominicana</li>
+            </ul>
+        </div>
     </div>
-</div>
-<div class="footer">
-    <p>© 2026 Vektorix Automation</p>
-    <p>Vektorix Automation es una empresa especializada en automatización industrial, diseño de maquinaria y soluciones tecnológicas enfocadas en aumentar la productividad y reducir costos operativos. Trabajamos con enfoque en resultados medibles y eficiencia real.</p>
-    <div class="social">
-        <a href="https://linkedin.com/company/vektorix-automation" target="_blank"><i class="fab fa-linkedin"></i></a>
-        <a href="https://instagram.com/vektorix_automation" target="_blank"><i class="fab fa-instagram"></i></a>
+    <div class="footer-bottom">
+        <div class="wrap">
+            <span>© 2026 Vektorix Automation. Todos los derechos reservados.</span>
+            <span>Automatización industrial · Mecatrónica · PLC · Prototipos</span>
+        </div>
     </div>
-</div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/18495771497?text=Hola%2C%20quiero%20agendar%20un%20diagn%C3%B3stico" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp"><i class="fab fa-whatsapp"></i></a>
+
 <script>
-function showSection(id) {
-    if (id === 'contact-form') {
-        // Mostrar el formulario dentro de la sección home
-        document.getElementById('contact-form').style.display = 'block';
-        // Desplazarse suavemente al formulario
-        setTimeout(() => {
-            document.getElementById('contact-form').scrollIntoView({ behavior: 'smooth', block: 'center' });
-        }, 100);
-        return;
-    }
-    
-    if (id === 'contact-options') {
-        // Primero asegurar que home está activo
-        document.querySelectorAll('.section').forEach(sec => {
-            sec.classList.remove('active');
-        });
-        document.getElementById('home').classList.add('active');
-        
-        // Desplazarse a las opciones de contacto sin mostrar el formulario
-        document.getElementById('contact-form').style.display = 'none';
-        setTimeout(() => {
-            document.querySelector('.contact-options').scrollIntoView({ behavior: 'smooth', block: 'center' });
-        }, 100);
-        return;
-    }
-    
-    document.querySelectorAll('.section').forEach(sec => {
-        sec.classList.remove('active');
+{
+    const header = document.getElementById('header');
+    const nav = document.getElementById('nav');
+    const toggle = document.getElementById('menuToggle');
+    window.addEventListener('scroll', () => header.classList.toggle('scrolled', window.scrollY > 10), { passive: true });
+    toggle.addEventListener('click', () => {
+        const open = nav.classList.toggle('open');
+        toggle.setAttribute('aria-expanded', open);
+        toggle.innerHTML = open ? '<i class="fas fa-xmark"></i>' : '<i class="fas fa-bars"></i>';
     });
-    document.getElementById(id).classList.add('active');
-    document.getElementById('contact-form').style.display = 'none';
-}
-
-/* NAVBAR */
-window.addEventListener('scroll', () => {
-    let nav = document.getElementById('navbar');
-    if (window.scrollY > 50) {
-        nav.classList.add('small');
-    } else {
-        nav.classList.remove('small');
-    }
-});
-
-/* ANIMACIONES */
-const observer = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.classList.add('show');
-        }
-    });
-});
-document.querySelectorAll('.fade').forEach(el => {
-    observer.observe(el);
-});
-
-/* COTIZAR */
-function cotizar(servicio) {
-    // Guardar el servicio en sessionStorage
-    sessionStorage.setItem('servicio', servicio);
-    // Ir a la sección de opciones de contacto (automáticamente va a home)
-    showSection('contact-options');
-}
-
-/* ENVIAR */
-function enviar(event) {
-    event.preventDefault();
-    const nombre = document.getElementById('nombre').value;
-    const email = document.getElementById('email').value;
-    const mensaje = document.getElementById('mensaje').value;
-    if (nombre && email && mensaje) {
-        alert("Solicitud enviada. Nos contactaremos contigo.");
-        // Limpiar el formulario
-        document.getElementById('nombre').value = '';
-        document.getElementById('email').value = '';
-        document.getElementById('mensaje').value = '';
-        // Limpiar sessionStorage
-        sessionStorage.removeItem('servicio');
-    } else {
-        alert("Por favor, completa todos los campos.");
-    }
+    nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+        nav.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.innerHTML = '<i class="fas fa-bars"></i>';
+    }));
+    const revealObserver = new IntersectionObserver(entries => {
+        entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); revealObserver.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
 }
 </script>
 </body>
