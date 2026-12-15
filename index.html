@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Vektorix Automation: Soluciones de automatización industrial para reducir costos y aumentar producción.">
+<meta name="description" content="Vektorix Automation: ingeniería mecatrónica para plantas industriales en República Dominicana. Piezas, máquinas, PLC y automatización con un solo proveedor.">
 <title>Vektorix Automation | Automatización Industrial</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 <style>
@@ -144,6 +144,53 @@ body {
 .why h2 {
     margin-bottom: 20px;
     font-size: 2.5em;
+}
+.why-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 30px;
+    max-width: 1200px;
+    margin: 40px auto 0;
+}
+.why-card {
+    padding: 30px;
+    background: #fff;
+    border-radius: 15px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    transition: all 0.3s;
+}
+.why-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+.why-card i {
+    font-size: 40px;
+    margin-bottom: 15px;
+    color: #007BFF;
+}
+.why-card h3 {
+    margin-bottom: 10px;
+    font-size: 1.3em;
+}
+.why-card p {
+    color: #555;
+}
+/* HOME SERVICES */
+.home-services {
+    padding-top: 60px;
+    text-align: center;
+}
+.home-services h2 {
+    font-size: 2.5em;
+}
+.home-services .services {
+    padding-top: 30px;
+    padding-bottom: 0;
+}
+.hero-sub {
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
 }
 /* PORTFOLIO */
 .portfolio {
@@ -569,6 +616,9 @@ body {
     .hero h1 {
         font-size: 40px;
     }
+    .why {
+        padding: 40px 20px;
+    }
     .services, .portfolio {
         grid-template-columns: 1fr;
         padding: 30px;
@@ -607,10 +657,10 @@ body {
             <a onclick="showSection('about')">Nosotros</a>
         </div>
         <div class="social">
-            <a href="https://www.linkedin.com/in/vecktorix-automation-a0423a3bb" target="_blank"><i class="fab fa-linkedin"></i></a>
+            <a href="https://www.linkedin.com/company/147113767" target="_blank"><i class="fab fa-linkedin"></i></a>
             <a href="https://wa.me/18495771497" target="_blank"><i class="fab fa-whatsapp"></i></a>
             <a href="https://facebook.com/vektorix-automation" target="_blank"><i class="fab fa-facebook"></i></a>
-            <a href="https://www.instagram.com/vektorixautomation?srtk=MXVndnEzMDBvMTlmYw==" target="_blank"><i class="fab fa-instagram"></i></a>
+            <a href="https://www.instagram.com/vektorix_automation" target="_blank"><i class="fab fa-instagram"></i></a>
         </div>
     </div>
 </div>
@@ -618,14 +668,55 @@ body {
 <div id="home" class="section active">
     <div class="hero">
         <div>
-            <h1>Reducimos costos industriales. Aumentamos tu producción.</h1>
-            <p>No vendemos tecnología. Entregamos resultados medibles.</p>
-            <button onclick="showSection('contact-options')">Solicitar cotización</button>
+            <h1>Tú nos cuentas el problema. Nosotros lo resolvemos.</h1>
+            <p class="hero-sub">Ingeniería mecatrónica para plantas industriales en República Dominicana: piezas, máquinas, PLC y automatización, con un solo proveedor.</p>
+            <a href="https://wa.me/18495771497?text=Hola%2C%20quiero%20agendar%20un%20diagn%C3%B3stico" target="_blank"><button>Agenda un diagnóstico</button></a>
         </div>
     </div>
     <div class="why fade">
         <h2>¿Por qué elegirnos?</h2>
-        <p><strong>No somos un proveedor más.</strong> Somos el equipo que elimina ineficiencias, automatiza procesos y hace que tu operación produzca más con menos.</p>
+        <div class="why-grid">
+            <div class="why-card">
+                <i class="fas fa-tools"></i>
+                <h3>Experiencia en planta</h3>
+                <p>Venimos del mantenimiento industrial: conocemos el ritmo de una planta y lo que cuesta una máquina parada.</p>
+            </div>
+            <div class="why-card">
+                <i class="fas fa-microchip"></i>
+                <h3>Ingeniería completa</h3>
+                <p>Mecánica, electrónica y PLC en un mismo equipo, para resolver el problema de raíz.</p>
+            </div>
+            <div class="why-card">
+                <i class="fas fa-handshake"></i>
+                <h3>Un solo proveedor</h3>
+                <p>Desde el diagnóstico hasta la puesta en marcha. Un solo contacto y un solo responsable.</p>
+            </div>
+        </div>
+    </div>
+    <div class="home-services fade">
+        <h2>Lo que hacemos</h2>
+        <div class="services">
+            <div class="service">
+                <i class="fas fa-cog"></i>
+                <h3>Piezas y repuestos</h3>
+                <p>Diseño y fabricación de piezas y repuestos difíciles de conseguir.</p>
+            </div>
+            <div class="service">
+                <i class="fas fa-industry"></i>
+                <h3>Máquinas a la medida</h3>
+                <p>Diseño, construcción y mejora de máquinas para tu línea.</p>
+            </div>
+            <div class="service">
+                <i class="fas fa-network-wired"></i>
+                <h3>PLC</h3>
+                <p>Programación, modernización y diagnóstico de sistemas de control.</p>
+            </div>
+            <div class="service">
+                <i class="fas fa-robot"></i>
+                <h3>Robótica y prototipos</h3>
+                <p>Robots e ideas nuevas llevadas a un prototipo funcional.</p>
+            </div>
+        </div>
     </div>
     <div class="portfolio fade">
         <div class="project" style="background-image: url('Diseno_de_maquinaria.png');"></div>
@@ -789,8 +880,8 @@ body {
     <p>© 2026 Vektorix Automation</p>
     <p>Vektorix Automation es una empresa especializada en automatización industrial, diseño de maquinaria y soluciones tecnológicas enfocadas en aumentar la productividad y reducir costos operativos. Trabajamos con enfoque en resultados medibles y eficiencia real.</p>
     <div class="social">
-        <a href="https://linkedin.com/company/vektorix-automation" target="_blank"><i class="fab fa-linkedin"></i></a>
-        <a href="https://instagram.com/vektorix_automation" target="_blank"><i class="fab fa-instagram"></i></a>
+        <a href="https://www.linkedin.com/company/147113767" target="_blank"><i class="fab fa-linkedin"></i></a>
+        <a href="https://www.instagram.com/vektorix_automation" target="_blank"><i class="fab fa-instagram"></i></a>
     </div>
 </div>
 <script>
