@@ -140,7 +140,7 @@ h1, h2, h3, h4 { font-family: var(--head); line-height: 1.1; letter-spacing: -0.
 .step p { color: var(--muted); font-size: 15px; }
 
 /* MORE */
-.more { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 24px; }
+.more { display: grid; grid-template-columns: 1fr; gap: 24px; margin-top: 24px; }
 .feature { position: relative; min-height: 340px; border-radius: 6px; overflow: hidden; color: #fff; display: flex; align-items: flex-end; background-size: cover; background-position: center; }
 .feature.art { background: #06121f; }
 .feature > svg { position: absolute; top: 0; left: 0; width: 100%; height: auto; }
@@ -295,7 +295,7 @@ a.channel:hover { border-color: #7fb8ff; background: rgba(255,255,255,.04); }
 
 <main>
 <section class="hero" id="inicio">
-    <div class="hero-bg" role="img" aria-label="Línea de producción automatizada con brazos robóticos"></div>
+    <div class="hero-bg" role="img" aria-label="Línea de producción automatizada"></div>
     <div class="wrap">
         <div class="hero-content">
             <span class="kicker">Ingeniería mecatrónica industrial</span>
@@ -314,7 +314,7 @@ a.channel:hover { border-color: #7fb8ff; background: rgba(255,255,255,.04); }
         <div class="strip-item"><i class="fas fa-gears"></i><div><strong>Mecánica</strong><span>Diseño y fabricación</span></div></div>
         <div class="strip-item"><i class="fas fa-bolt"></i><div><strong>Electrónica</strong><span>Tableros y sensores</span></div></div>
         <div class="strip-item"><i class="fas fa-microchip"></i><div><strong>PLC y control</strong><span>Programación y diagnóstico</span></div></div>
-        <div class="strip-item"><i class="fas fa-robot"></i><div><strong>Robótica</strong><span>Integración y prototipos</span></div></div>
+        <div class="strip-item"><i class="fas fa-compass-drafting"></i><div><strong>Prototipos</strong><span>De la idea a la pieza real</span></div></div>
     </div>
 </div>
 
@@ -351,22 +351,16 @@ a.channel:hover { border-color: #7fb8ff; background: rgba(255,255,255,.04); }
                 </div>
             </article>
             <article class="card reveal">
-                <div class="card-media" style="background-image:url('img/robotica.jpg')"><span class="card-icon"><i class="fas fa-robot"></i></span></div>
+                <div class="card-media plc"><svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><pattern id="bp1" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" fill="none" stroke="rgba(255,255,255,.06)"/></pattern><pattern id="bp2" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M50 0H0V50" fill="none" stroke="rgba(255,255,255,.12)"/></pattern></defs><rect width="400" height="300" fill="#0a4a8a"/><rect width="400" height="300" fill="url(#bp1)"/><rect width="400" height="300" fill="url(#bp2)"/><polygon points="202.0,150.0 211.6,156.9 210.4,163.8 199.1,167.2 196.9,172.6 202.5,183.0 198.5,188.7 186.8,186.8 182.4,190.7 183.0,202.5 176.9,205.9 167.2,199.1 161.6,200.7 156.9,211.6 150.0,212.0 144.2,201.7 138.4,200.7 129.5,208.5 123.1,205.9 122.3,194.0 117.6,190.7 106.2,193.8 101.5,188.7 106.0,177.7 103.1,172.6 91.5,170.5 89.6,163.8 98.3,155.8 98.0,150.0 88.4,143.1 89.6,136.2 100.9,132.8 103.1,127.4 97.5,117.0 101.5,111.3 113.2,113.2 117.6,109.3 117.0,97.5 123.1,94.1 132.8,100.9 138.4,99.3 143.1,88.4 150.0,88.0 155.8,98.3 161.6,99.3 170.5,91.5 176.9,94.1 177.7,106.0 182.4,109.3 193.8,106.2 198.5,111.3 194.0,122.3 196.9,127.4 208.5,129.5 210.4,136.2 201.7,144.2" fill="none" stroke="#e6f1ff" stroke-width="2"/><circle cx="150" cy="150" r="30" fill="none" stroke="#e6f1ff" stroke-width="2"/><circle cx="150" cy="150" r="12" fill="none" stroke="#e6f1ff" stroke-width="2"/><rect x="147" y="134" width="6" height="6" fill="none" stroke="#e6f1ff" stroke-width="2"/><path d="M70 150 H230 M150 70 V230" stroke="#7fb8ff" stroke-width="1" stroke-dasharray="8 4 2 4"/><path d="M88 238 V250 M212 238 V250 M88 246 H212" stroke="#7fb8ff" stroke-width="1.2"/><path d="M88 246 l8 -3 v6z M212 246 l-8 -3 v6z" fill="#7fb8ff"/><text x="150" y="242" font-size="11" fill="#e6f1ff" text-anchor="middle" font-family="monospace">Ø124</text><rect x="262" y="96" width="34" height="108" fill="none" stroke="#e6f1ff" stroke-width="2"/><rect x="296" y="132" width="60" height="36" fill="none" stroke="#e6f1ff" stroke-width="2"/><path d="M262 150 H370" stroke="#7fb8ff" stroke-width="1" stroke-dasharray="8 4 2 4"/><path d="M262 88 V80 M296 88 V80 M262 84 H296" stroke="#7fb8ff" stroke-width="1.2"/><text x="279" y="76" font-size="10" fill="#e6f1ff" text-anchor="middle" font-family="monospace">18</text><path d="M364 132 H372 M364 168 H372 M368 132 V168" stroke="#7fb8ff" stroke-width="1.2"/><text x="376" y="154" font-size="10" fill="#e6f1ff" font-family="monospace">Ø20</text><rect x="250" y="226" width="130" height="50" fill="none" stroke="#e6f1ff" stroke-width="1.5"/><path d="M250 244 H380 M315 244 V276" stroke="#e6f1ff" stroke-width="1"/><text x="258" y="239" font-size="9" fill="#e6f1ff" font-family="monospace">PROTOTIPO · REV A</text><text x="258" y="262" font-size="8" fill="#bcd6f5" font-family="monospace">ESC 1:2</text><text x="322" y="262" font-size="8" fill="#bcd6f5" font-family="monospace">VEKTORIX</text><rect x="14" y="14" width="372" height="272" fill="none" stroke="rgba(230,241,255,.5)" stroke-width="1"/></svg><span class="card-icon"><i class="fas fa-compass-drafting"></i></span></div>
                 <div class="card-body">
-                    <h3>Robótica y prototipos</h3>
-                    <p>Robots e ideas nuevas llevadas a un prototipo funcional.</p>
-                    <a class="card-link" href="https://wa.me/18495771497?text=Hola%2C%20quiero%20consultar%20sobre%20rob%C3%B3tica%20o%20un%20prototipo" target="_blank" rel="noopener">Consultar <i class="fas fa-arrow-right"></i></a>
+                    <h3>Prototipos</h3>
+                    <p>Tu idea llevada a un prototipo funcional, listo para probar.</p>
+                    <a class="card-link" href="https://wa.me/18495771497?text=Hola%2C%20quiero%20consultar%20sobre%20un%20prototipo" target="_blank" rel="noopener">Consultar <i class="fas fa-arrow-right"></i></a>
                 </div>
             </article>
         </div>
         <div class="more">
-            <a class="feature art reveal" href="https://wa.me/18495771497?text=Hola%2C%20quiero%20consultar%20sobre%20visi%C3%B3n%20artificial" target="_blank" rel="noopener"><svg viewBox="0 20 800 430" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="vbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d2a44"/><stop offset="1" stop-color="#06121f"/></linearGradient><linearGradient id="alu" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c4ccd5"/><stop offset=".5" stop-color="#eef2f5"/><stop offset="1" stop-color="#a9b4c0"/></linearGradient><linearGradient id="cone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="rgba(127,184,255,.45)"/><stop offset="1" stop-color="rgba(127,184,255,.06)"/></linearGradient><pattern id="vgrid" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M25 0H0V25" fill="none" stroke="rgba(255,255,255,.04)"/></pattern></defs><rect width="800" height="450" fill="url(#vbg)"/><rect width="800" height="450" fill="url(#vgrid)"/><rect x="96" y="40" width="18" height="300" fill="url(#alu)"/><rect x="96" y="40" width="380" height="16" fill="url(#alu)"/><rect x="103" y="40" width="4" height="300" fill="#8994a1" opacity=".5"/><polygon points="420,128 318,302 522,302" fill="url(#cone)"/><rect x="404" y="56" width="32" height="10" fill="#8994a1"/><rect x="388" y="66" width="64" height="44" rx="4" fill="#1f2c39" stroke="#0a7cff" stroke-opacity=".5"/><rect x="396" y="74" width="20" height="5" rx="1" fill="#22c55e"/><text x="424" y="80" font-size="8" fill="#9aa8b8" font-family="Arial">CAM 01</text><rect x="402" y="110" width="36" height="14" fill="#2a3a4c"/><ellipse cx="420" cy="126" rx="26" ry="6" fill="#7fb8ff" opacity=".9"/><ellipse cx="420" cy="126" rx="12" ry="3" fill="#0b1219"/><path d="M452 80 C500 80 500 40 540 40" stroke="#1f2c39" stroke-width="4" fill="none"/><rect x="0" y="300" width="800" height="10" fill="#2b3946"/><rect x="0" y="310" width="800" height="22" fill="#3d4d5c"/><g fill="#5b6b7c"><circle cx="20" cy="321" r="7"/><circle cx="60" cy="321" r="7"/><circle cx="100" cy="321" r="7"/><circle cx="140" cy="321" r="7"/><circle cx="180" cy="321" r="7"/><circle cx="220" cy="321" r="7"/><circle cx="260" cy="321" r="7"/><circle cx="300" cy="321" r="7"/><circle cx="340" cy="321" r="7"/><circle cx="380" cy="321" r="7"/><circle cx="420" cy="321" r="7"/><circle cx="460" cy="321" r="7"/><circle cx="500" cy="321" r="7"/><circle cx="540" cy="321" r="7"/><circle cx="580" cy="321" r="7"/><circle cx="620" cy="321" r="7"/><circle cx="660" cy="321" r="7"/><circle cx="700" cy="321" r="7"/><circle cx="740" cy="321" r="7"/><circle cx="780" cy="321" r="7"/></g><g fill="#2b3946"><rect x="60" y="332" width="12" height="120"/><rect x="230" y="332" width="12" height="120"/><rect x="400" y="332" width="12" height="120"/><rect x="570" y="332" width="12" height="120"/><rect x="740" y="332" width="12" height="120"/></g><g><path d="M158 300 v-70 q0-14 12-20 v-14 h20 v14 q12 6 12 20 v70 z" fill="#cfe3f5" fill-opacity=".85" stroke="#8fb3d1" stroke-width="1.5"/><rect x="162" y="245" width="36" height="26" fill="#0a7cff" fill-opacity=".75"/><rect x="165" y="250" width="18" height="3" fill="#fff" fill-opacity=".8"/><rect x="165" y="256" width="26" height="2" fill="#fff" fill-opacity=".6"/><rect x="168" y="188" width="24" height="10" rx="2" fill="#e5484d"/></g><g><path d="M278 300 v-70 q0-14 12-20 v-14 h20 v14 q12 6 12 20 v70 z" fill="#cfe3f5" fill-opacity=".85" stroke="#8fb3d1" stroke-width="1.5"/><rect x="282" y="245" width="36" height="26" fill="#0a7cff" fill-opacity=".75"/><rect x="285" y="250" width="18" height="3" fill="#fff" fill-opacity=".8"/><rect x="285" y="256" width="26" height="2" fill="#fff" fill-opacity=".6"/><rect x="288" y="188" width="24" height="10" rx="2" fill="#e5484d"/></g><g><path d="M398 300 v-70 q0-14 12-20 v-14 h20 v14 q12 6 12 20 v70 z" fill="#cfe3f5" fill-opacity=".85" stroke="#8fb3d1" stroke-width="1.5"/><rect x="402" y="245" width="36" height="26" fill="#0a7cff" fill-opacity=".75"/><rect x="405" y="250" width="18" height="3" fill="#fff" fill-opacity=".8"/><rect x="405" y="256" width="26" height="2" fill="#fff" fill-opacity=".6"/></g><g><path d="M518 300 v-70 q0-14 12-20 v-14 h20 v14 q12 6 12 20 v70 z" fill="#cfe3f5" fill-opacity=".85" stroke="#8fb3d1" stroke-width="1.5"/><rect x="522" y="245" width="36" height="26" fill="#0a7cff" fill-opacity=".75"/><rect x="525" y="250" width="18" height="3" fill="#fff" fill-opacity=".8"/><rect x="525" y="256" width="26" height="2" fill="#fff" fill-opacity=".6"/><rect x="528" y="188" width="24" height="10" rx="2" fill="#e5484d"/></g><g><path d="M638 300 v-70 q0-14 12-20 v-14 h20 v14 q12 6 12 20 v70 z" fill="#cfe3f5" fill-opacity=".85" stroke="#8fb3d1" stroke-width="1.5"/><rect x="642" y="245" width="36" height="26" fill="#0a7cff" fill-opacity=".75"/><rect x="645" y="250" width="18" height="3" fill="#fff" fill-opacity=".8"/><rect x="645" y="256" width="26" height="2" fill="#fff" fill-opacity=".6"/><rect x="648" y="188" width="24" height="10" rx="2" fill="#e5484d"/></g><rect x="388" y="176" width="64" height="128" fill="none" stroke="#ff4d4f" stroke-width="3"/><rect x="388" y="154" width="84" height="22" fill="#ff4d4f"/><text x="394" y="170" font-size="13" font-weight="700" fill="#fff" font-family="Arial">NG · TAPA</text><rect x="508" y="176" width="64" height="128" fill="none" stroke="#22c55e" stroke-width="3" stroke-dasharray="0"/><rect x="508" y="154" width="36" height="22" fill="#22c55e"/><text x="514" y="170" font-size="13" font-weight="700" fill="#fff" font-family="Arial">OK</text><g><rect x="600" y="40" width="170" height="92" rx="4" fill="rgba(0,17,31,.75)" stroke="rgba(127,184,255,.35)"/><text x="614" y="62" font-size="11" fill="#7fb8ff" font-family="Arial" font-weight="700">INSPECCIÓN EN LÍNEA</text><circle cx="618" cy="82" r="5" fill="#22c55e"/><text x="630" y="86" font-size="11" fill="#e9eef3" font-family="Arial">Tapa presente</text><circle cx="618" cy="102" r="5" fill="#22c55e"/><text x="630" y="106" font-size="11" fill="#e9eef3" font-family="Arial">Etiqueta alineada</text><circle cx="618" cy="122" r="5" fill="#ff4d4f"/><text x="630" y="126" font-size="11" fill="#e9eef3" font-family="Arial">Rechazo automático</text></g><rect x="730" y="250" width="50" height="20" fill="#5b6b7c"/><rect x="712" y="255" width="18" height="10" fill="#a9b4c0"/></svg>
-                <div class="feature-body">
-                    <h3>Visión artificial</h3>
-                    <p>Control de calidad automático con cámaras que detectan defectos en la línea.</p>
-                </div>
-            </a>
-            <a class="feature reveal" href="https://wa.me/18495771497?text=Hola%2C%20quiero%20una%20asesor%C3%ADa" target="_blank" rel="noopener" style="background-image:url('img/asesoria.jpg')">
+            <a class="feature reveal" href="https://wa.me/18495771497?text=Hola%2C%20quiero%20una%20asesor%C3%ADa" target="_blank" rel="noopener" style="background-image:url('img/asesoria.jpg');background-position:center 22%">
                 <div class="feature-body">
                     <h3>Asesoría técnica</h3>
                     <p>Detectamos pérdidas en tu operación y te proponemos cómo eliminarlas.</p>
@@ -448,11 +442,11 @@ a.channel:hover { border-color: #7fb8ff; background: rgba(255,255,255,.04); }
         <div class="about-text reveal">
             <span class="kicker">Nosotros</span>
             <h2>Ingeniería que genera resultados</h2>
-            <p>Vektorix Automation es una empresa dominicana de ingeniería mecatrónica. Desarrollamos soluciones de automatización, robótica y sistemas inteligentes para que los procesos de nuestros clientes sean más eficientes, seguros y escalables.</p>
+            <p>Vektorix Automation es una empresa dominicana de ingeniería mecatrónica. Diseñamos piezas, máquinas, prototipos y sistemas de control para que los procesos de nuestros clientes sean más eficientes, seguros y escalables.</p>
             <div class="mv">
                 <div>
                     <h4><i class="fas fa-bullseye"></i> Misión</h4>
-                    <p>Implementar soluciones de automatización, robótica y sistemas inteligentes que optimicen los procesos productivos de nuestros clientes.</p>
+                    <p>Implementar soluciones de ingeniería y automatización que optimicen los procesos productivos de nuestros clientes.</p>
                 </div>
                 <div>
                     <h4><i class="fas fa-eye"></i> Visión</h4>
@@ -551,8 +545,8 @@ a.channel:hover { border-color: #7fb8ff; background: rgba(255,255,255,.04); }
                 <li><a href="#soluciones">Piezas y repuestos</a></li>
                 <li><a href="#soluciones">Máquinas a la medida</a></li>
                 <li><a href="#soluciones">PLC</a></li>
-                <li><a href="#soluciones">Robótica y prototipos</a></li>
-                <li><a href="#soluciones">Visión artificial</a></li>
+                <li><a href="#soluciones">Prototipos</a></li>
+                <li><a href="#soluciones">Asesoría técnica</a></li>
             </ul>
         </div>
         <div>
@@ -576,7 +570,7 @@ a.channel:hover { border-color: #7fb8ff; background: rgba(255,255,255,.04); }
     <div class="footer-bottom">
         <div class="wrap">
             <span>© 2026 Vektorix Automation. Todos los derechos reservados.</span>
-            <span>Automatización industrial · Mecatrónica · PLC · Robótica</span>
+            <span>Automatización industrial · Mecatrónica · PLC · Prototipos</span>
         </div>
     </div>
 </footer>
